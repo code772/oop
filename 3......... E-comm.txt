@@ -1,0 +1,757 @@
+# Complete Detailed Summary of E-Commerce Billing Program
+
+Code reference: 
+
+---
+
+# 📌 Purpose of Program
+
+This Java program is a simple **E-Commerce Billing System**.
+
+The program:
+
+* Takes product details from user
+* Creates product object
+* Calculates bill
+* Applies discount
+* Generates invoice
+* Repeats shopping process
+
+---
+
+# 📌 Main Concepts Used in Program
+
+| Concept         | Why Used                           |
+| --------------- | ---------------------------------- |
+| Class           | To create product blueprint        |
+| Object          | To represent real product          |
+| Constructor     | To initialize product details      |
+| Method          | To perform bill operation          |
+| Scanner         | To take user input                 |
+| Variables       | To store data                      |
+| Datatypes       | To store different types of values |
+| if condition    | To apply discount                  |
+| Loop            | To repeat shopping                 |
+| Operators       | To calculate values                |
+| Object creation | To access product data             |
+
+---
+
+# 📌 FULL FLOW OF PROGRAM
+
+```text id="cfvkmi"
+Program Starts
+      ↓
+Scanner Object Created
+      ↓
+Loop Starts
+      ↓
+Take Product Name
+      ↓
+Take Price
+      ↓
+Take Quantity
+      ↓
+Create Product Object
+      ↓
+Constructor Initializes Values
+      ↓
+bill() Method Called
+      ↓
+Calculate Total
+      ↓
+Check Discount Condition
+      ↓
+Calculate Final Amount
+      ↓
+Display Invoice
+      ↓
+Ask User to Continue
+      ↓
+Repeat or Exit
+      ↓
+Program Ends
+```
+
+---
+
+# 📌 import Statement
+
+```java id="xg1f9j"
+import java.util.Scanner;
+```
+
+---
+
+## Why Used?
+
+To use Scanner class for keyboard input.
+
+---
+
+## What Happens Internally?
+
+Java loads Scanner class from utility package into memory.
+
+---
+
+## If Removed?
+
+Scanner gives error:
+
+```text id="krdql5"
+Cannot find symbol Scanner
+```
+
+---
+
+# 📌 Class Creation
+
+```java id="5j7yqz"
+class Product
+```
+
+---
+
+## Why Used?
+
+Class acts as blueprint/template for products.
+
+---
+
+## Real-Life Example
+
+| Java   | Real Life      |
+| ------ | -------------- |
+| Class  | Product design |
+| Object | Actual product |
+
+---
+
+# 📌 Instance Variables
+
+```java id="tf5r75"
+String Product_Name;
+double Price;
+int Quantity;
+```
+
+---
+
+# Why `String` Used?
+
+Stores text.
+
+Example:
+
+```text id="lskmr8"
+Laptop
+Mobile
+Shoes
+```
+
+---
+
+# Why `double` Used?
+
+Stores decimal values.
+
+Price may be:
+
+```text id="o7r2qh"
+9999.99
+1500.50
+```
+
+`int` cannot store decimals.
+
+---
+
+# Why `int` Used?
+
+Quantity is whole number.
+
+Example:
+
+```text id="8tb6xh"
+1
+5
+10
+```
+
+Decimal quantity usually not needed.
+
+---
+
+# Internal Memory
+
+When object created:
+
+```java id="csj8bh"
+new Product()
+```
+
+Java stores:
+
+| Variable     | Value         |
+| ------------ | ------------- |
+| Product_Name | Product text  |
+| Price        | Decimal value |
+| Quantity     | Integer value |
+
+inside heap memory.
+
+---
+
+# 📌 Constructor
+
+```java id="3m4n8g"
+Product(String n,double p,int q)
+```
+
+---
+
+# Why Constructor Used?
+
+To initialize object automatically during creation.
+
+---
+
+# Why Parameterized Constructor?
+
+Because values are passed during object creation.
+
+---
+
+# Parameters Meaning
+
+| Parameter  | Meaning          |
+| ---------- | ---------------- |
+| `String n` | Product name     |
+| `double p` | Product price    |
+| `int q`    | Product quantity |
+
+---
+
+# Constructor Working
+
+```java id="4j2j4n"
+Product_Name = n;
+Price = p;
+Quantity = q;
+```
+
+Stores user values into object variables.
+
+---
+
+# Internal Flow
+
+```text id="dxt6x0"
+Object Created
+      ↓
+Constructor Called Automatically
+      ↓
+Values Stored in Object
+```
+
+---
+
+# 📌 bill() Method
+
+```java id="mlh4hy"
+void bill()
+```
+
+---
+
+# Why Method Used?
+
+To separate billing logic from main method.
+
+---
+
+# Why `void` Used?
+
+Method does not return value.
+
+It only prints invoice.
+
+---
+
+# Bill Calculation
+
+```java id="fhw8qo"
+double total = Price * Quantity;
+```
+
+---
+
+# Why `double` Used Here?
+
+Multiplication may produce decimal answer.
+
+Example:
+
+```text id="f2iy8j"
+999.50 × 2 = 1999.00
+```
+
+---
+
+# Discount Variable
+
+```java id="0crkkd"
+double discount = 0;
+```
+
+---
+
+# Why Initialize with 0?
+
+Initially no discount applied.
+
+---
+
+# Discount Condition
+
+```java id="7rcc1v"
+if(total > 10000)
+```
+
+---
+
+# Why Condition Used?
+
+Discount only for large purchases.
+
+---
+
+# What Happens Internally?
+
+Java compares:
+
+```text id="zh6lxe"
+Is total greater than 10000?
+```
+
+If true:
+
+```java id="q5mbg6"
+discount = total * 0.10;
+```
+
+---
+
+# Why `0.10`?
+
+Represents 10%.
+
+---
+
+# Final Amount
+
+```java id="dx4b4e"
+double ftotal = total - discount;
+```
+
+---
+
+# Formula
+
+```text id="do7n8e"
+Final Amount = Total - Discount
+```
+
+---
+
+# Output Statements
+
+```java id="klmn1h"
+System.out.println()
+```
+
+---
+
+# Why Used?
+
+Displays invoice on screen.
+
+---
+
+# Output Example
+
+```text id="csnlld"
+Invoice
+Product Name : Laptop
+Price : 50000
+Quantity : 1
+Total : 50000
+Discount : 5000
+Final Amount : 45000
+```
+
+---
+
+# 📌 Main Class
+
+```java id="jlwm9w"
+public class Main
+```
+
+---
+
+# Why `public` Used?
+
+JVM must access this class.
+
+---
+
+# 📌 Main Method
+
+```java id="ebem6t"
+public static void main(String[] args)
+```
+
+---
+
+# Why `public`?
+
+JVM accesses main method.
+
+---
+
+# Why `static`?
+
+JVM calls main() without object.
+
+---
+
+# Why `void`?
+
+main() returns nothing.
+
+---
+
+# Why `String[] args`?
+
+Stores command-line arguments.
+
+---
+
+# 📌 Scanner Object
+
+```java id="8ezp2y"
+Scanner sc = new Scanner(System.in);
+```
+
+---
+
+# Why Scanner Used?
+
+To take keyboard input.
+
+---
+
+# Why Object Creation Needed?
+
+Scanner is class.
+
+Object required to use methods.
+
+---
+
+# Internal Memory
+
+```text id="rvx59m"
+Heap Memory:
+Scanner Object
+
+Stack Memory:
+sc → reference/address
+```
+
+---
+
+# 📌 char Variable
+
+```java id="3p9tbz"
+char c;
+```
+
+---
+
+# Why `char` Used?
+
+Stores single character.
+
+Example:
+
+```text id="6l6p45"
+y
+Y
+n
+```
+
+---
+
+# 📌 do-while Loop
+
+```java id="t98kyw"
+do
+{
+}
+while(c == 'y' || c == 'Y');
+```
+
+---
+
+# Why Loop Used?
+
+To repeat shopping process.
+
+---
+
+# Why do-while Used?
+
+Program must run at least once.
+
+---
+
+# Why `||` Used?
+
+Means OR operator.
+
+Condition true if:
+
+```text id="kl7m1s"
+c = y
+OR
+c = Y
+```
+
+---
+
+# 📌 User Input
+
+```java id="k0qjlwm"
+String name = sc.nextLine();
+```
+
+---
+
+# Why `nextLine()` Used?
+
+Reads full sentence/text.
+
+Example:
+
+```text id="d1ez3t"
+Gaming Laptop
+```
+
+---
+
+# Price Input
+
+```java id="y6q0hz"
+double price = sc.nextDouble();
+```
+
+---
+
+# Quantity Input
+
+```java id="f8v8z0"
+int quantity = sc.nextInt();
+```
+
+---
+
+# Why `nextLine()` After nextInt()?
+
+```java id="x7r1h2"
+sc.nextLine();
+```
+
+Removes extra Enter key from buffer.
+
+Without this:
+
+Input skipping problem occurs.
+
+---
+
+# 📌 Object Creation
+
+```java id="8qjlwm"
+Product p = new Product(name,price,quantity);
+```
+
+---
+
+# What Happens Internally?
+
+1. Heap memory allocated
+2. Constructor called
+3. Values initialized
+4. Reference stored in `p`
+
+---
+
+# 📌 Method Call
+
+```java id="63n7u4"
+p.bill();
+```
+
+---
+
+# Why Used?
+
+Calls bill() method for invoice generation.
+
+---
+
+# 📌 Continue Choice
+
+```java id="34m7fy"
+c = sc.next().charAt(0);
+```
+
+---
+
+# Why `charAt(0)` Used?
+
+`next()` returns String.
+
+Need only first character.
+
+---
+
+# Example
+
+Input:
+
+```text id="b94tme"
+yes
+```
+
+Stored:
+
+```text id="d03wmi"
+y
+```
+
+---
+
+# 📌 Final Message
+
+```java id="d6l10l"
+System.out.println("Thankyou ! \n Visit Again");
+```
+
+---
+
+# Why `\n` Used?
+
+Moves output to next line.
+
+---
+
+# Output
+
+```text id="9s4qqe"
+Thankyou !
+Visit Again
+```
+
+---
+
+# 📌 Operators Used
+
+| Operator | Meaning              |   |             |
+| -------- | -------------------- | - | ----------- |
+| `=`      | Assignment           |   |             |
+| `*`      | Multiplication       |   |             |
+| `-`      | Subtraction          |   |             |
+| `>`      | Greater than         |   |             |
+| `        |                      | ` | OR operator |
+| `+`      | String concatenation |   |             |
+
+---
+
+# 📌 Datatypes Used
+
+| Datatype | Why Used                |
+| -------- | ----------------------- |
+| `String` | Product name            |
+| `double` | Decimal values          |
+| `int`    | Quantity                |
+| `char`   | Single character choice |
+
+---
+
+# 📌 Why Object is Needed?
+
+Without object:
+
+* Instance variables
+* Constructor
+* Methods
+
+cannot be accessed.
+
+---
+
+# 📌 Why Methods are Needed?
+
+To divide program into smaller reusable parts.
+
+---
+
+# 📌 Why Conditions are Needed?
+
+To apply discount only when eligible.
+
+---
+
+# 📌 Why Constructor is Needed?
+
+To initialize object values automatically.
+
+---
+
+# 📌 Why Loop is Needed?
+
+To repeat shopping process multiple times.
+
+---
+
+# 📌 Memory Flow of Entire Program
+
+```text id="uvgrbo"
+main() Starts
+      ↓
+Scanner Object Created
+      ↓
+Loop Starts
+      ↓
+User Inputs Stored
+      ↓
+Product Object Created in Heap
+      ↓
+Constructor Initializes Variables
+      ↓
+bill() Executes
+      ↓
+Invoice Printed
+      ↓
+Loop Repeats or Ends
+```
+
+---
+
+# 📌 Final One-Line Summary
+
+👉 This Java E-Commerce Billing System uses classes, objects, constructors, methods, loops, conditions, Scanner input, and arithmetic operations to create products, calculate bills, apply discounts, and generate invoices dynamically.

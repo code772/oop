@@ -1,0 +1,1289 @@
+# Complete Detailed Explanation of Student Management JDBC Program 
+
+```java
+import java.sql.*;
+```
+
+# Line 1 Explanation
+
+## `import`
+
+👉 Dusri package ki classes current program me use karne ke liye.
+
+## `java.sql`
+
+👉 JDBC related package.
+
+## `*`
+
+👉 Package ki sari classes import karta hai.
+
+# JDBC Classes Included
+
+* Connection
+* DriverManager
+* PreparedStatement
+* ResultSet
+
+## `;`
+
+👉 Statement end karta hai.
+
+---
+
+```java
+import java.util.Scanner;
+```
+
+# Line 2 Explanation
+
+## `Scanner`
+
+👉 User input lene ke liye predefined class.
+
+---
+
+```java
+public class StudentManagement
+```
+
+# Explanation
+
+## `public`
+
+👉 JVM class ko access kar sake.
+
+## `class`
+
+👉 Class define karta hai.
+
+## `StudentManagement`
+
+👉 Class name.
+
+---
+
+```java
+{
+```
+
+👉 Class block start.
+
+---
+
+# Database URL
+
+```java
+static final String URL =
+"jdbc:mysql://localhost:3306/studentdb";
+```
+
+# Complete Breakdown
+
+## `static`
+
+👉 Common variable.
+
+👉 Object bina access hota hai.
+
+## `final`
+
+👉 Value change nahi hogi.
+
+## `String`
+
+👉 Text datatype.
+
+## `URL`
+
+👉 Database address variable.
+
+---
+
+# URL Meaning
+
+| Part      | Meaning                    |
+| --------- | -------------------------- |
+| jdbc      | Java Database Connectivity |
+| mysql     | MySQL database             |
+| localhost | Same computer              |
+| 3306      | MySQL default port         |
+| studentdb | Database name              |
+
+---
+
+# Username
+
+```java
+static final String USER = "root";
+```
+
+# Explanation
+
+👉 MySQL username store karta hai.
+
+---
+
+# Password
+
+```java
+static final String PASS = "@apurva16@";
+```
+
+# Explanation
+
+👉 MySQL password store karta hai.
+
+---
+
+# Main Method
+
+```java
+public static void main(String[] args)
+```
+
+# Complete Explanation
+
+## `public`
+
+👉 JVM access kar sake.
+
+## `static`
+
+👉 Object bina run ho.
+
+## `void`
+
+👉 Kuch return nahi karega.
+
+## `main`
+
+👉 Program starting method.
+
+## `String[] args`
+
+👉 Command line arguments.
+
+---
+
+```java
+{
+```
+
+👉 main method start.
+
+---
+
+```java
+Scanner sc = new Scanner(System.in);
+```
+
+# Complete Explanation
+
+## `Scanner`
+
+👉 Input class.
+
+## `sc`
+
+👉 Object name.
+
+## `new`
+
+👉 Object create karta hai.
+
+## `Scanner(System.in)`
+
+👉 Keyboard input leta hai.
+
+## `System.in`
+
+👉 Standard input stream.
+
+---
+
+# Outer try Block
+
+```java
+try
+```
+
+# Explanation
+
+👉 Risky code handle karta hai.
+
+👉 JDBC me exceptions aa sakte hai.
+
+---
+
+```java
+{
+```
+
+👉 try block start.
+
+---
+
+# Load JDBC Driver
+
+```java
+Class.forName("com.mysql.cj.jdbc.Driver");
+```
+
+# Complete Breakdown
+
+## `Class`
+
+👉 Predefined Java class.
+
+## `forName()`
+
+👉 Driver load karta hai.
+
+## `"com.mysql.cj.jdbc.Driver"`
+
+👉 MySQL JDBC driver.
+
+# Important
+
+👉 Java ko MySQL identify karne ke liye driver load hota hai.
+
+---
+
+# Database Connection
+
+```java
+Connection con =
+DriverManager.getConnection(
+URL,
+USER,
+PASS);
+```
+
+# Complete Breakdown
+
+## `Connection`
+
+👉 Database connection interface.
+
+## `con`
+
+👉 Connection object.
+
+## `DriverManager`
+
+👉 Database connection manage karta hai.
+
+## `getConnection()`
+
+👉 Java aur MySQL connect karta hai.
+
+---
+
+# Auto Commit OFF
+
+```java
+con.setAutoCommit(false);
+```
+
+# Explanation
+
+## `setAutoCommit(false)`
+
+👉 Database automatically save nahi karega.
+
+👉 Changes manually `commit()` se save honge.
+
+# Important
+
+👉 Transaction management ke liye use hota hai.
+
+---
+
+# Infinite Loop
+
+```java
+while(true)
+```
+
+# Explanation
+
+👉 Infinite loop.
+
+👉 Menu baar baar repeat hoga.
+
+---
+
+```java
+{
+```
+
+👉 Loop block start.
+
+---
+
+# Menu Display
+
+```java
+System.out.println("\n1.Add Student");
+System.out.println("2.View Student");
+System.out.println("3.Update Student");
+System.out.println("4.Delete Student");
+System.out.println("5.Exit");
+```
+
+# Output
+
+```text
+1.Add Student
+2.View Student
+3.Update Student
+4.Delete Student
+5.Exit
+```
+
+---
+
+```java
+System.out.print("Enter Choice: ");
+```
+
+# Output
+
+```text
+Enter Choice:
+```
+
+---
+
+```java
+int ch = sc.nextInt();
+```
+
+# Explanation
+
+👉 User choice input.
+
+---
+
+# switch Statement
+
+```java
+switch(ch)
+```
+
+# Explanation
+
+👉 Multiple choices handle karta hai.
+
+---
+
+```java
+{
+```
+
+👉 switch block start.
+
+---
+
+# =====================
+
+# CASE 1 → ADD STUDENT
+
+# =====================
+
+```java
+case 1:
+```
+
+👉 Student add operation.
+
+---
+
+```java
+sc.nextLine();
+```
+
+# Important
+
+👉 nextInt() ke baad leftover newline remove karta hai.
+
+---
+
+```java
+System.out.print("Enter ID: ");
+int id = sc.nextInt();
+```
+
+# Explanation
+
+👉 Student ID input.
+
+---
+
+```java
+sc.nextLine();
+```
+
+👉 Buffer clear karta hai.
+
+---
+
+```java
+System.out.print("Enter Name: ");
+String name = sc.nextLine();
+```
+
+👉 Student name input.
+
+---
+
+```java
+System.out.print("Enter Age: ");
+int age = sc.nextInt();
+```
+
+👉 Student age input.
+
+---
+
+```java
+sc.nextLine();
+```
+
+👉 Buffer clear.
+
+---
+
+```java
+System.out.print("Enter Department: ");
+String dept = sc.nextLine();
+```
+
+👉 Department input.
+
+---
+
+# Inner try Block
+
+```java
+try
+```
+
+👉 SQL execution risky ho sakta hai.
+
+---
+
+# INSERT Query
+
+```java
+String insert =
+"INSERT INTO student VALUES(?,?,?,?)";
+```
+
+# Explanation
+
+## `INSERT INTO`
+
+👉 Table me new record add karta hai.
+
+## `student`
+
+👉 Table name.
+
+## `(?,?,?,?)`
+
+👉 Dynamic placeholders.
+
+# Important
+
+👉 `?` runtime values represent karta hai.
+
+---
+
+# PreparedStatement
+
+```java
+PreparedStatement ps =
+con.prepareStatement(insert);
+```
+
+# Complete Explanation
+
+## `PreparedStatement`
+
+👉 Secure query execution.
+
+## `prepareStatement()`
+
+👉 Query prepare karta hai.
+
+# Important
+
+👉 SQL Injection prevent karta hai.
+
+---
+
+# Set ID
+
+```java
+ps.setInt(1, id);
+```
+
+👉 First placeholder me ID.
+
+---
+
+# Set Name
+
+```java
+ps.setString(2, name);
+```
+
+👉 Second placeholder me name.
+
+---
+
+# Set Age
+
+```java
+ps.setInt(3, age);
+```
+
+👉 Third placeholder me age.
+
+---
+
+# Set Department
+
+```java
+ps.setString(4, dept);
+```
+
+👉 Fourth placeholder me department.
+
+---
+
+# Execute Query
+
+```java
+ps.executeUpdate();
+```
+
+# Explanation
+
+👉 INSERT query execute karta hai.
+
+# executeUpdate()
+
+👉 INSERT
+👉 UPDATE
+👉 DELETE ke liye use hota hai.
+
+---
+
+# Commit Transaction
+
+```java
+con.commit();
+```
+
+# Explanation
+
+👉 Changes permanently database me save karta hai.
+
+# Important
+
+👉 Auto commit OFF hai isliye manually commit karna zaruri hai.
+
+---
+
+```java
+System.out.println(
+"Student Added!");
+```
+
+# Output
+
+```text
+Student Added!
+```
+
+---
+
+# catch Block
+
+```java
+catch(Exception e)
+```
+
+👉 Error handle karta hai.
+
+---
+
+# Rollback
+
+```java
+con.rollback();
+```
+
+# Explanation
+
+👉 Error aane par changes undo karta hai.
+
+# Important
+
+👉 Transaction management ka part hai.
+
+---
+
+```java
+System.out.println(
+"Error Adding Student!");
+```
+
+# Output
+
+```text
+Error Adding Student!
+```
+
+---
+
+```java
+break;
+```
+
+👉 switch case terminate karta hai.
+
+---
+
+# =====================
+
+# CASE 2 → VIEW STUDENT
+
+# =====================
+
+```java
+case 2:
+```
+
+👉 Student records display karega.
+
+---
+
+# SELECT Query
+
+```java
+String view =
+"SELECT * FROM student";
+```
+
+# Explanation
+
+## `SELECT`
+
+👉 Data fetch karta hai.
+
+## `*`
+
+👉 Sare columns.
+
+---
+
+# Execute Query
+
+```java
+ResultSet rs =
+ps.executeQuery();
+```
+
+# Complete Explanation
+
+## `ResultSet`
+
+👉 SELECT result store karta hai.
+
+## `executeQuery()`
+
+👉 SELECT query execute karta hai.
+
+---
+
+# Table Heading
+
+```java
+System.out.println(
+"\nID\tNAME\tAGE\tDEPARTMENT");
+```
+
+# Output
+
+```text
+ID   NAME   AGE   DEPARTMENT
+```
+
+---
+
+# while Loop
+
+```java
+while(rs.next())
+```
+
+# Explanation
+
+👉 Rows one by one read karta hai.
+
+---
+
+# Print Records
+
+```java
+rs.getInt("id")
+rs.getString("name")
+rs.getInt("age")
+rs.getString("department")
+```
+
+# Explanation
+
+👉 Column values fetch karta hai.
+
+---
+
+# =====================
+
+# CASE 3 → UPDATE STUDENT
+
+# =====================
+
+```java
+case 3:
+```
+
+👉 Student update operation.
+
+---
+
+```java
+System.out.print(
+"Enter Student ID: ");
+```
+
+👉 Student ID input.
+
+---
+
+```java
+int uid = sc.nextInt();
+```
+
+👉 Update ID.
+
+---
+
+```java
+String update =
+"UPDATE student SET department=? WHERE id=?";
+```
+
+# Explanation
+
+## `UPDATE`
+
+👉 Existing record modify karta hai.
+
+## `SET`
+
+👉 New value assign karta hai.
+
+## `WHERE`
+
+👉 Specific record select karta hai.
+
+---
+
+# Set Values
+
+```java
+ps.setString(1, newDept);
+ps.setInt(2, uid);
+```
+
+👉 Dynamic values set.
+
+---
+
+# Execute Update
+
+```java
+int rows =
+ps.executeUpdate();
+```
+
+# Explanation
+
+👉 Updated rows count return karta hai.
+
+---
+
+```java
+if(rows > 0)
+```
+
+👉 Agar update successful hua.
+
+---
+
+# Commit
+
+```java
+con.commit();
+```
+
+👉 Changes permanently save.
+
+---
+
+```java
+System.out.println(
+"Department Updated!");
+```
+
+# Output
+
+```text
+Department Updated!
+```
+
+---
+
+```java
+else
+```
+
+👉 Student nahi mila.
+
+---
+
+```java
+System.out.println(
+"Student Not Found!");
+```
+
+# Output
+
+```text
+Student Not Found!
+```
+
+---
+
+# catch Block
+
+```java
+catch(Exception e)
+```
+
+👉 Errors handle karta hai.
+
+---
+
+# Rollback
+
+```java
+con.rollback();
+```
+
+👉 Error hone par undo.
+
+---
+
+```java
+System.out.println(
+"Error Updating Student!");
+```
+
+# Output
+
+```text
+Error Updating Student!
+```
+
+---
+
+# =====================
+
+# CASE 4 → DELETE STUDENT
+
+# =====================
+
+```java
+case 4:
+```
+
+👉 Student delete operation.
+
+---
+
+# DELETE Query
+
+```java
+String delete =
+"DELETE FROM student WHERE id=?";
+```
+
+# Explanation
+
+## `DELETE`
+
+👉 Record remove karta hai.
+
+## `WHERE`
+
+👉 Specific row select karta hai.
+
+---
+
+# Set ID
+
+```java
+ps.setInt(1, did);
+```
+
+👉 Student ID set.
+
+---
+
+# Execute Delete
+
+```java
+int rows =
+ps.executeUpdate();
+```
+
+👉 Deleted rows count return karta hai.
+
+---
+
+```java
+if(rows > 0)
+```
+
+👉 Delete successful.
+
+---
+
+# Commit
+
+```java
+con.commit();
+```
+
+👉 Changes permanently save.
+
+---
+
+```java
+System.out.println(
+"Student Deleted!");
+```
+
+# Output
+
+```text
+Student Deleted!
+```
+
+---
+
+```java
+else
+```
+
+👉 Student nahi mila.
+
+---
+
+```java
+System.out.println(
+"Student Not Found!");
+```
+
+# Output
+
+```text
+Student Not Found!
+```
+
+---
+
+# catch Block
+
+```java
+catch(Exception e)
+```
+
+👉 Error handle karta hai.
+
+---
+
+# Rollback
+
+```java
+con.rollback();
+```
+
+👉 Undo changes.
+
+---
+
+```java
+System.out.println(
+"Error Deleting Student!");
+```
+
+# Output
+
+```text
+Error Deleting Student!
+```
+
+---
+
+# =====================
+
+# CASE 5 → EXIT
+
+# =====================
+
+```java
+case 5:
+```
+
+👉 Program exit.
+
+---
+
+```java
+con.close();
+```
+
+# Explanation
+
+👉 Database connection close karta hai.
+
+---
+
+```java
+System.out.println(
+"Exiting...");
+```
+
+# Output
+
+```text
+Exiting...
+```
+
+---
+
+```java
+System.exit(0);
+```
+
+# Explanation
+
+👉 Program terminate karta hai.
+
+---
+
+# default Case
+
+```java
+default:
+```
+
+👉 Invalid choice handle karta hai.
+
+---
+
+```java
+System.out.println(
+"Invalid Choice!");
+```
+
+# Output
+
+```text
+Invalid Choice!
+```
+
+---
+
+# Outer catch Block
+
+```java
+catch(Exception e)
+```
+
+👉 Connection ya driver errors handle karta hai.
+
+---
+
+```java
+System.out.println(
+"Connection Error: " +
+e.getMessage());
+```
+
+# Explanation
+
+👉 Actual error message display karta hai.
+
+---
+
+# 🧠 JDBC Components Used
+
+| Component         | Use                    |
+| ----------------- | ---------------------- |
+| DriverManager     | Database connection    |
+| Connection        | Java-MySQL connection  |
+| PreparedStatement | Secure query execution |
+| ResultSet         | SELECT result          |
+
+---
+
+# 🧠 SQL Queries Used
+
+# INSERT
+
+```sql
+INSERT INTO student VALUES(?,?,?,?)
+```
+
+# SELECT
+
+```sql
+SELECT * FROM student
+```
+
+# UPDATE
+
+```sql
+UPDATE student SET department=? WHERE id=?
+```
+
+# DELETE
+
+```sql
+DELETE FROM student WHERE id=?
+```
+
+---
+
+# 🧠 CRUD Operations
+
+| Operation | SQL    |
+| --------- | ------ |
+| Create    | INSERT |
+| Read      | SELECT |
+| Update    | UPDATE |
+| Delete    | DELETE |
+
+---
+
+# 🧠 Transaction Management
+
+| Method     | Use                      |
+| ---------- | ------------------------ |
+| commit()   | Changes permanently save |
+| rollback() | Error par undo           |
+
+---
+
+# 🧠 Important Concepts Used
+
+| Concept                | Meaning                    |
+| ---------------------- | -------------------------- |
+| JDBC                   | Java Database Connectivity |
+| MySQL                  | Database                   |
+| PreparedStatement      | Secure query               |
+| ResultSet              | Data fetch                 |
+| executeUpdate()        | Insert/Update/Delete       |
+| executeQuery()         | Select                     |
+| Transaction Management | commit/rollback            |
+| Exception Handling     | Error handling             |
+| switch-case            | Menu handling              |
+
+---
+
+# 🧠 Output Example
+
+```text
+1.Add Student
+2.View Student
+3.Update Student
+4.Delete Student
+5.Exit
+
+Enter Choice: 1
+
+Enter ID: 101
+Enter Name: Tanushka
+Enter Age: 19
+Enter Department: IT
+
+Student Added!
+```
+
+---
+
+# 🧠 Algorithm
+
+1. Start program
+2. Load JDBC driver
+3. Connect Java with MySQL
+4. Disable auto commit
+5. Show menu
+6. Take user choice
+7. Perform CRUD operation
+8. Execute SQL query
+9. Commit or rollback transaction
+10. Repeat menu
+11. Exit program
+
+---
+
+# 🧠 Flow
+
+```text
+Start
+   ↓
+Load JDBC Driver
+   ↓
+Connect Database
+   ↓
+AutoCommit OFF
+   ↓
+Show Menu
+   ↓
+Take Choice
+   ↓
+CRUD Operations
+   ↓
+Execute Query
+   ↓
+Commit / Rollback
+   ↓
+Repeat
+   ↓
+Exit
+```
+
+---
+
+# 🎯 Final One-Line Summary
+
+👉 This project is a JDBC-based Student Management System that performs CRUD operations using MySQL database, PreparedStatement, transaction management, commit(), rollback(), and exception handling.

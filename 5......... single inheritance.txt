@@ -1,0 +1,527 @@
+# Summary of Single Inheritance Program
+
+Code reference: 
+
+---
+
+# 📌 Purpose of Program
+
+This Java program demonstrates **Single Inheritance**.
+
+The program shows:
+
+* Parent class
+* Child class
+* Inheritance using `extends`
+* Method access through child object
+
+---
+
+# 📌 Main Concepts Used
+
+| Concept         | Why Used                  |
+| --------------- | ------------------------- |
+| Class           | Creates blueprint         |
+| Inheritance     | Reuses parent properties  |
+| extends keyword | Connects parent and child |
+| Methods         | Perform actions           |
+| Object          | Access methods            |
+| Scanner         | Input handling            |
+| main()          | Program starting point    |
+
+---
+
+# 📌 Main Goal of Program
+
+To show that:
+
+✅ Child class can access:
+
+* Its own methods
+* Parent class methods
+
+through inheritance.
+
+---
+
+# 📌 Overall Flow of Program
+
+```text id="0a2g4h"
+Program Starts
+      ↓
+Parent Class Created
+      ↓
+Child Class Inherits Parent
+      ↓
+main() Starts
+      ↓
+Scanner Object Created
+      ↓
+Child Object Created
+      ↓
+Call Parent Method
+      ↓
+Call Child Method
+      ↓
+Program Ends
+```
+
+---
+
+# 📌 import Statement
+
+```java id="g0rjlwm"
+import java.util.Scanner;
+```
+
+---
+
+# Why Used?
+
+Imports Scanner class for input handling.
+
+---
+
+# What Happens Internally?
+
+Java loads Scanner class into memory.
+
+---
+
+# If Removed?
+
+Scanner gives error.
+
+---
+
+# 📌 Parent Class
+
+```java id="2jlwm3"
+class Parent
+```
+
+---
+
+# Why Used?
+
+Creates Parent class blueprint.
+
+---
+
+# Real-Life Example
+
+| Java         | Real Life     |
+| ------------ | ------------- |
+| Parent Class | Family parent |
+
+---
+
+# 📌 Parent Method
+
+```java id="jlwm8q"
+void showParent()
+```
+
+---
+
+# Why Method Used?
+
+Displays parent class message.
+
+---
+
+# Why `void` Used?
+
+Method returns nothing.
+
+---
+
+# Output
+
+```text id="jlwm9f"
+This Is Parents Class Method!
+```
+
+---
+
+# 📌 Child Class
+
+```java id="jlwm7k"
+class Child extends Parent
+```
+
+---
+
+# Why `extends` Used?
+
+Creates inheritance relationship.
+
+---
+
+# Meaning of `extends`
+
+```text id="jlwm4t"
+Child class inherits Parent class
+```
+
+---
+
+# What Child Gets from Parent?
+
+Child class automatically gets:
+
+* Parent methods
+* Parent properties
+
+---
+
+# Real-Life Example
+
+| Parent         | Child               |
+| -------------- | ------------------- |
+| Human features | Child inherits them |
+
+---
+
+# 📌 Child Method
+
+```java id="jlwm6r"
+void showChild()
+```
+
+---
+
+# Why Used?
+
+Displays child class message.
+
+---
+
+# Output
+
+```text id="jlwm5e"
+This Is Child Class Method!
+```
+
+---
+
+# 📌 Main Class
+
+```java id="jlwm1a"
+public class Main
+```
+
+---
+
+# Why `public` Used?
+
+JVM must access Main class.
+
+---
+
+# Why `class` Used?
+
+Java programs must be inside class.
+
+---
+
+# 📌 Main Method
+
+```java id="jlwm2d"
+public static void main(String[] args)
+```
+
+---
+
+# Why `public`?
+
+JVM accesses method.
+
+---
+
+# Why `static`?
+
+Runs without object creation.
+
+---
+
+# Why `void`?
+
+Returns nothing.
+
+---
+
+# Why `String[] args`?
+
+Stores command-line arguments.
+
+---
+
+# Internal Flow
+
+```text id="jlwm0m"
+JVM Searches main()
+      ↓
+Execution Starts
+```
+
+---
+
+# 📌 Scanner Object
+
+```java id="jlwm3n"
+Scanner sc = new Scanner(System.in);
+```
+
+---
+
+# Why Used?
+
+For input handling.
+
+---
+
+# Important Note
+
+Scanner is optional here because no user input is taken.
+
+---
+
+# Why Object Creation Needed?
+
+Scanner methods work through object.
+
+---
+
+# 📌 Child Object Creation
+
+```java id="jlwm4b"
+Child c = new Child();
+```
+
+---
+
+# Why Object Needed?
+
+To access non-static methods.
+
+---
+
+# Why `new` Used?
+
+Creates object in memory.
+
+---
+
+# What Happens Internally?
+
+1. Heap memory allocated
+2. Child object created
+3. Child object also gets Parent methods
+
+---
+
+# Memory Structure
+
+```text id="jlwm6c"
+Child Object
+   ↓
+Own Methods
+   ↓
+Inherited Parent Methods
+```
+
+---
+
+# Real-Life Example
+
+| Java         | Real Life         |
+| ------------ | ----------------- |
+| Child object | Real child person |
+
+---
+
+# 📌 Parent Method Call
+
+```java id="jlwm8v"
+c.showParent();
+```
+
+---
+
+# Why Works?
+
+Because Child inherited Parent.
+
+---
+
+# Flow
+
+```text id="jlwm7m"
+Child Object
+      ↓
+Looks for method
+      ↓
+Finds inherited Parent method
+      ↓
+Executes method
+```
+
+---
+
+# Output
+
+```text id="jlwm5u"
+This Is Parents Class Method!
+```
+
+---
+
+# 📌 Child Method Call
+
+```java id="jlwm2p"
+c.showChild();
+```
+
+---
+
+# Why Used?
+
+Calls child class own method.
+
+---
+
+# Output
+
+```text id="jlwm9y"
+This Is Child Class Method!
+```
+
+---
+
+# 📌 Scanner Close
+
+```java id="jlwm1z"
+sc.close();
+```
+
+---
+
+# Why Used?
+
+Releases resources.
+
+---
+
+# 📌 Important Concept — Single Inheritance
+
+---
+
+# What is Single Inheritance?
+
+When one child class inherits one parent class.
+
+---
+
+# Diagram
+
+```text id="jlwm2x"
+Parent
+   ↑
+Child
+```
+
+---
+
+# Advantage
+
+Code reuse.
+
+---
+
+# Why Inheritance Used?
+
+Without inheritance:
+
+* Same code repeated again.
+
+With inheritance:
+
+* Child reuses Parent code.
+
+---
+
+# 📌 Operators Used
+
+| Operator | Meaning         |
+| -------- | --------------- |
+| `=`      | Assignment      |
+| `.`      | Access method   |
+| `new`    | Object creation |
+
+---
+
+# 📌 Symbols Used
+
+| Symbol | Meaning       |
+| ------ | ------------- |
+| `()`   | Method call   |
+| `{}`   | Block         |
+| `;`    | Statement end |
+| `.`    | Member access |
+
+---
+
+# 📌 Datatypes Used
+
+| Datatype   | Why Used               |
+| ---------- | ---------------------- |
+| `String[]` | Command-line arguments |
+
+---
+
+# 📌 Why Methods Are Used?
+
+To divide functionality.
+
+---
+
+# 📌 Why Object is Needed?
+
+Non-static methods require object.
+
+---
+
+# 📌 Why Inheritance is Important?
+
+Because it supports:
+
+* Code reusability
+* Reduced duplication
+* Better program structure
+
+---
+
+# 📌 Memory Flow of Entire Program
+
+```text id="jlwm8s"
+main() Starts
+      ↓
+Scanner Object Created
+      ↓
+Child Object Created in Heap
+      ↓
+Child Inherits Parent Methods
+      ↓
+showParent() Executes
+      ↓
+showChild() Executes
+      ↓
+Program Ends
+```
+
+---
+
+# 📌 Final One-Line Summary
+
+👉 This Java program demonstrates Single Inheritance where the Child class inherits Parent class methods using the `extends` keyword and accesses both parent and child methods through object creation.

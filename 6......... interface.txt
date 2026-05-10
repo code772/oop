@@ -1,0 +1,872 @@
+# Complete Detailed Explanation of Interface Program 
+
+```java
+import java.util.Scanner;
+```
+
+# Line 1 Explanation
+
+## `import`
+
+👉 `import` keyword dusri package ki classes ko current program me use karne ke liye hota hai.
+
+## `java.util`
+
+👉 `java` → Java ki main package
+👉 `util` → Utility package jisme useful classes hoti hai.
+
+## `Scanner`
+
+👉 `Scanner` ek predefined class hai jo user se input lene ke liye use hoti hai.
+
+## `;`
+
+👉 Semicolon statement ko end karta hai.
+
+---
+
+```java
+interface Shape
+```
+
+# Line 2 Explanation
+
+## `interface`
+
+👉 Interface ek blueprint hota hai jo sirf rules define karta hai.
+
+👉 Interface me methods ka body nahi hota by default.
+
+👉 Interface inheritance aur polymorphism ke liye use hota hai.
+
+## `Shape`
+
+👉 Interface ka naam hai.
+
+---
+
+```java
+{
+```
+
+👉 Curly braces block start karti hai.
+
+---
+
+```java
+void draw();
+```
+
+# Line 4 Explanation
+
+## `void`
+
+👉 Method kuch return nahi karega.
+
+## `draw`
+
+👉 Method name hai.
+
+## `()`
+
+👉 Parentheses method parameters ke liye use hote hai.
+
+👉 Yaha empty hai matlab koi argument nahi hai.
+
+## `;`
+
+👉 Interface method ka body nahi hota isliye semicolon lagta hai.
+
+# Important
+
+👉 Interface method sirf rule define karta hai.
+
+👉 Actual implementation child classes deti hai.
+
+---
+
+```java
+}
+```
+
+👉 Interface block end.
+
+---
+
+# Circle Class
+
+```java
+class Circle implements Shape
+```
+
+# Line Explanation
+
+## `class`
+
+👉 New class create karta hai.
+
+## `Circle`
+
+👉 Class name.
+
+## `implements`
+
+👉 Interface ko follow karne ke liye use hota hai.
+
+## `Shape`
+
+👉 Interface name.
+
+# Meaning
+
+👉 Circle class Shape interface ke rules follow karegi.
+
+👉 Isliye `draw()` method implement karna compulsory hai.
+
+---
+
+```java
+{
+```
+
+👉 Class block start.
+
+---
+
+```java
+public void draw()
+```
+
+# Explanation
+
+## `public`
+
+👉 Method sab jagah accessible hai.
+
+👉 Interface method implement karte waqt public dena padta hai.
+
+## `void`
+
+👉 Kuch return nahi karega.
+
+## `draw()`
+
+👉 Interface wale method ka implementation.
+
+---
+
+```java
+{
+```
+
+👉 Method block start.
+
+---
+
+```java
+System.out.println("Drawing Circle");
+```
+
+# Complete Breakdown
+
+## `System`
+
+👉 Java ka predefined class.
+
+## `out`
+
+👉 Output stream object.
+
+## `println`
+
+👉 Print karta hai aur next line me cursor le jata hai.
+
+## `"Drawing Circle"`
+
+👉 String message.
+
+## `;`
+
+👉 Statement end.
+
+# Output
+
+```text
+Drawing Circle
+```
+
+---
+
+```java
+}
+```
+
+👉 draw() method end.
+
+---
+
+```java
+}
+```
+
+👉 Circle class end.
+
+---
+
+# Rectangle Class
+
+```java
+class Rectangle implements Shape
+```
+
+👉 Rectangle class Shape interface implement karti hai.
+
+---
+
+```java
+public void draw()
+{
+    System.out.println("Drawing Rectangle");
+}
+```
+
+# Output
+
+```text
+Drawing Rectangle
+```
+
+👉 Rectangle ka alag implementation hai.
+
+---
+
+# Square Class
+
+```java
+class Square implements Shape
+```
+
+👉 Square class bhi Shape interface implement karti hai.
+
+---
+
+```java
+public void draw()
+{
+    System.out.println("Drawing Square");
+}
+```
+
+# Output
+
+```text
+Drawing Square
+```
+
+---
+
+# Oval Class
+
+```java
+class Oval implements Shape
+```
+
+👉 Oval class Shape interface implement karti hai.
+
+---
+
+```java
+public void draw()
+{
+    System.out.println("Drawing Oval");
+}
+```
+
+# Output
+
+```text
+Drawing Oval
+```
+
+---
+
+# Main Class
+
+```java
+public class Main
+```
+
+# Explanation
+
+## `public`
+
+👉 Class sab jagah accessible hai.
+
+## `class`
+
+👉 Class define karta hai.
+
+## `Main`
+
+👉 Main class name.
+
+---
+
+```java
+{
+```
+
+👉 Class block start.
+
+---
+
+```java
+public static void main(String[] args)
+```
+
+# Complete Explanation
+
+## `public`
+
+👉 JVM method ko access kar sake.
+
+## `static`
+
+👉 Object bina method run ho sake.
+
+## `void`
+
+👉 Kuch return nahi karega.
+
+## `main`
+
+👉 Program ka starting method.
+
+## `String[] args`
+
+👉 Command line arguments.
+
+---
+
+```java
+{
+```
+
+👉 main method start.
+
+---
+
+```java
+Scanner sc = new Scanner(System.in);
+```
+
+# Complete Explanation
+
+## `Scanner`
+
+👉 Input class.
+
+## `sc`
+
+👉 Object name.
+
+## `=`
+
+👉 Assignment operator.
+
+## `new`
+
+👉 Object create karta hai.
+
+## `Scanner(System.in)`
+
+👉 Keyboard input leta hai.
+
+## `System.in`
+
+👉 Standard input stream.
+
+---
+
+```java
+Shape s;
+```
+
+# Explanation
+
+## `Shape`
+
+👉 Interface type reference variable.
+
+## `s`
+
+👉 Variable name.
+
+# Important
+
+👉 Parent/interface reference child object store kar sakta hai.
+
+👉 This is polymorphism.
+
+---
+
+```java
+int choices;
+```
+
+# Explanation
+
+## `int`
+
+👉 Integer datatype.
+
+## `choices`
+
+👉 Variable name.
+
+👉 User choice store karega.
+
+---
+
+```java
+do
+```
+
+# Explanation
+
+👉 do-while loop start.
+
+👉 Minimum ek baar execute hota hai.
+
+---
+
+```java
+{
+```
+
+👉 Loop block start.
+
+---
+
+```java
+System.out.println("Enter The shape");
+```
+
+# Output
+
+```text
+Enter The shape
+```
+
+---
+
+```java
+System.out.println("1.Circle");
+System.out.println("2.Rectangle");
+System.out.println("3.Square");
+System.out.println("4.Oval");
+System.out.println("5.Exit");
+```
+
+# Output
+
+```text
+1.Circle
+2.Rectangle
+3.Square
+4.Oval
+5.Exit
+```
+
+👉 Menu display karta hai.
+
+---
+
+```java
+System.out.print("Enter Here: ");
+```
+
+# Explanation
+
+## `print`
+
+👉 Same line me output deta hai.
+
+# Output
+
+```text
+Enter Here:
+```
+
+---
+
+```java
+choices = sc.nextInt();
+```
+
+# Explanation
+
+## `choices`
+
+👉 User input store karega.
+
+## `sc.nextInt()`
+
+👉 Integer input leta hai.
+
+---
+
+# IF CONDITION 1
+
+```java
+if(choices == 1)
+```
+
+# Explanation
+
+## `if`
+
+👉 Condition check karta hai.
+
+## `==`
+
+👉 Comparison operator.
+
+👉 Equal check karta hai.
+
+---
+
+```java
+{
+    s=new Circle();
+    s.draw();
+}
+```
+
+# Explanation
+
+## `s = new Circle();`
+
+👉 Circle object create hota hai.
+
+👉 Interface reference me store hota hai.
+
+# Polymorphism
+
+👉 Parent reference = child object.
+
+---
+
+## `s.draw();`
+
+👉 Circle class wala draw() method call hoga.
+
+# Output
+
+```text
+Drawing Circle
+```
+
+---
+
+# ELSE IF 2
+
+```java
+else if(choices == 2)
+```
+
+👉 Rectangle choose hua.
+
+---
+
+```java
+s=new Rectangle();
+s.draw();
+```
+
+# Output
+
+```text
+Drawing Rectangle
+```
+
+---
+
+# ELSE IF 3
+
+```java
+else if(choices == 3)
+```
+
+👉 Square choose hua.
+
+---
+
+```java
+s=new Square();
+s.draw();
+```
+
+# Output
+
+```text
+Drawing Square
+```
+
+---
+
+# ELSE IF 4
+
+```java
+else if(choices == 4)
+```
+
+👉 Oval choose hua.
+
+---
+
+```java
+s = new Oval();
+s.draw();
+```
+
+# Output
+
+```text
+Drawing Oval
+```
+
+---
+
+# ELSE IF 5
+
+```java
+else if(choices == 5)
+```
+
+👉 Exit option.
+
+---
+
+```java
+System.out.println("Thankyou!");
+```
+
+# Output
+
+```text
+Thankyou!
+```
+
+---
+
+# ELSE BLOCK
+
+```java
+else
+```
+
+👉 Invalid input handle karta hai.
+
+---
+
+```java
+System.out.println("Invalid Choices!");
+```
+
+# Output
+
+```text
+Invalid Choices!
+```
+
+---
+
+```java
+System.out.println();
+```
+
+# Explanation
+
+👉 Empty line print karta hai.
+
+---
+
+```java
+}
+while(choices != 5);
+```
+
+# Explanation
+
+## `while`
+
+👉 Loop condition check karta hai.
+
+## `!=`
+
+👉 Not equal operator.
+
+# Meaning
+
+👉 Jab tak choice 5 nahi hoti tab tak loop repeat hoga.
+
+---
+
+```java
+sc.close();
+```
+
+# Explanation
+
+👉 Scanner object close karta hai.
+
+👉 Memory waste avoid hoti hai.
+
+---
+
+```java
+}
+```
+
+👉 main method end.
+
+---
+
+```java
+}
+```
+
+👉 Main class end.
+
+---
+
+# 🧠 Important Concepts Used
+
+| Concept           | Meaning                               |
+| ----------------- | ------------------------------------- |
+| Interface         | Rules define karta hai                |
+| implements        | Interface follow karna                |
+| Polymorphism      | Same method different behavior        |
+| Method Overriding | Child class method redefine karta hai |
+| Object Creation   | `new` keyword                         |
+| Scanner           | User input                            |
+| do-while          | Menu repeat                           |
+| if-else           | Condition checking                    |
+
+---
+
+# 🧠 What is Interface?
+
+👉 Interface ek completely abstract blueprint hota hai.
+
+👉 Interface object create nahi kar sakte.
+
+👉 Interface methods by default abstract hote hai.
+
+👉 Interface inheritance support karta hai.
+
+---
+
+# 🧠 Why We Use Interface?
+
+✅ Common rules define karne ke liye
+✅ Polymorphism achieve karne ke liye
+✅ Multiple inheritance support karne ke liye
+✅ Loose coupling ke liye
+
+---
+
+# 🧠 Polymorphism in This Program
+
+```java
+Shape s;
+s = new Circle();
+s = new Rectangle();
+```
+
+👉 Same reference variable different objects hold kar raha hai.
+
+👉 Same method `draw()` different outputs de raha hai.
+
+---
+
+# 🧠 Method Overriding
+
+👉 Same method name
+👉 Same parameters
+👉 Different implementation
+
+Example:
+
+```java
+draw()
+```
+
+Circle → Drawing Circle
+Rectangle → Drawing Rectangle
+Square → Drawing Square
+Oval → Drawing Oval
+
+---
+
+# 🧠 Output Example
+
+```text
+Enter The shape
+1.Circle
+2.Rectangle
+3.Square
+4.Oval
+5.Exit
+Enter Here: 1
+
+Drawing Circle
+```
+
+---
+
+# 🧠 Algorithm
+
+1. Start program
+2. Create Shape interface
+3. Declare draw() method
+4. Create Circle, Rectangle, Square, Oval classes
+5. Implement draw() method in all classes
+6. Create Scanner object
+7. Show menu
+8. Take user choice
+9. Create object according to choice
+10. Call draw() method
+11. Repeat until Exit
+12. End
+
+---
+
+# 🧠 Flow
+
+```text
+Start
+  ↓
+Create Interface
+  ↓
+Create Classes
+  ↓
+Show Menu
+  ↓
+Take Choice
+  ↓
+Create Object
+  ↓
+Call draw()
+  ↓
+Repeat
+  ↓
+Exit
+```
+
+---
+
+# 🎯 Final One-Line Summary
+
+👉 This program demonstrates interface, polymorphism, and method overriding where different shape classes implement the same draw() method with different outputs.

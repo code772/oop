@@ -1,0 +1,833 @@
+# Summary of Hotel Booking System Program
+
+Code reference: 
+
+---
+
+# 📌 Purpose of Program
+
+This Java program is a simple **Hotel Room Booking System**.
+
+The program is used to:
+
+* View room status
+* Book rooms
+* Check room availability
+* Manage hotel rooms using a 2D array
+
+---
+
+# 📌 Main Concepts Used
+
+| Concept        | Why Used                  |
+| -------------- | ------------------------- |
+| Scanner        | Takes user input          |
+| 2D Array       | Stores hotel rooms        |
+| Loops          | Displays rooms repeatedly |
+| do-while loop  | Repeats menu              |
+| if-else        | Checks conditions         |
+| Array indexing | Access floor and room     |
+| int datatype   | Stores booking status     |
+| Conditions     | Validates booking         |
+
+---
+
+# 📌 Overall Flow of Program
+
+```text id="j0m0go"
+Program Starts
+      ↓
+Scanner Object Created
+      ↓
+2D Array Created
+      ↓
+Menu Displayed
+      ↓
+User Enters Choice
+      ↓
+View Rooms / Book Room / Exit
+      ↓
+Perform Operation
+      ↓
+Repeat Menu
+      ↓
+Program Ends
+```
+
+---
+
+# 📌 import Statement
+
+```java id="u6a8jv"
+import java.util.Scanner;
+```
+
+---
+
+# Why Used?
+
+Imports Scanner class for keyboard input.
+
+---
+
+# What Happens Internally?
+
+Java loads Scanner class into memory.
+
+---
+
+# If Removed?
+
+Input functions will not work.
+
+Error:
+
+```text id="7egbql"
+Cannot find symbol Scanner
+```
+
+---
+
+# 📌 Main Class
+
+```java id="t5z6in"
+public class Main
+```
+
+---
+
+# Why `public` Used?
+
+JVM must access this class.
+
+---
+
+# Why `class` Used?
+
+Every Java program must be inside a class.
+
+---
+
+# Real-Life Example
+
+| Java  | Real Life       |
+| ----- | --------------- |
+| Class | Hotel blueprint |
+
+---
+
+# 📌 Main Method
+
+```java id="72ns1q"
+public static void main(String[] args)
+```
+
+---
+
+# Why `public`?
+
+JVM accesses main method.
+
+---
+
+# Why `static`?
+
+main() runs without object creation.
+
+---
+
+# Why `void`?
+
+Method returns nothing.
+
+---
+
+# Why `String[] args`?
+
+Stores command-line arguments.
+
+---
+
+# Internal Flow
+
+```text id="jchx4r"
+JVM Searches main()
+      ↓
+Stack Memory Created
+      ↓
+Execution Starts
+```
+
+---
+
+# 📌 Scanner Object
+
+```java id="k5f33n"
+Scanner sc = new Scanner(System.in);
+```
+
+---
+
+# Why Scanner Used?
+
+To take user input from keyboard.
+
+---
+
+# Why Object Creation Needed?
+
+Scanner is a class.
+
+Methods work through object.
+
+---
+
+# What Happens Internally?
+
+1. Scanner object created in heap memory
+2. `sc` stores reference/address
+
+---
+
+# Real-Life Example
+
+Scanner = Receptionist taking customer details.
+
+---
+
+# 📌 Welcome Message
+
+```java id="jz43x9"
+System.out.println("Welcome to Hotel Luxe");
+```
+
+---
+
+# Why Used?
+
+Displays greeting message.
+
+---
+
+# Output
+
+```text id="hww1w5"
+Welcome to Hotel Luxe
+```
+
+---
+
+# 📌 2D Array Creation
+
+```java id="itdnyq"
+int room[][] = new int[5][10];
+```
+
+---
+
+# Why Array Used?
+
+To store multiple rooms.
+
+---
+
+# Why 2D Array Used?
+
+Hotel has:
+
+* Floors
+* Rooms
+
+So rows and columns are needed.
+
+---
+
+# Meaning of `[5][10]`
+
+| Part | Meaning         |
+| ---- | --------------- |
+| 5    | Floors          |
+| 10   | Rooms per floor |
+
+---
+
+# Why `int` Used?
+
+Stores numeric booking status.
+
+---
+
+# Room Values Meaning
+
+| Value | Meaning   |
+| ----- | --------- |
+| 0     | Available |
+| 1     | Booked    |
+
+---
+
+# Internal Memory
+
+Java creates matrix:
+
+```text id="1wdx8d"
+5 Rows × 10 Columns
+```
+
+All values initialized to:
+
+```text id="9m3v50"
+0
+```
+
+---
+
+# Real-Life Example
+
+| Code       | Real Life      |
+| ---------- | -------------- |
+| room[0][0] | Floor 1 Room 1 |
+| room[2][5] | Floor 3 Room 6 |
+
+---
+
+# 📌 Choice Variable
+
+```java id="mn9smj"
+int choice;
+```
+
+---
+
+# Why `int` Used?
+
+Menu choices are whole numbers.
+
+Example:
+
+```text id="3gcyh0"
+1
+2
+3
+```
+
+---
+
+# 📌 do-while Loop
+
+```java id="slg4d6"
+do
+{
+}
+while(choice != 3);
+```
+
+---
+
+# Why Used?
+
+Repeats menu until user exits.
+
+---
+
+# Why do-while?
+
+Program should run at least once.
+
+---
+
+# Internal Flow
+
+```text id="ycrd7d"
+Execute Block
+      ↓
+Check Condition
+      ↓
+Repeat or Stop
+```
+
+---
+
+# 📌 Menu Display
+
+```java id="76avwj"
+System.out.println("1:View Rooms");
+System.out.println("2.Book Room");
+System.out.println("3.Exit");
+```
+
+---
+
+# Why Used?
+
+Shows available operations.
+
+---
+
+# 📌 User Choice Input
+
+```java id="c4e2wz"
+choice = sc.nextInt();
+```
+
+---
+
+# Why `nextInt()` Used?
+
+Menu input is integer.
+
+---
+
+# 📌 First Condition
+
+```java id="9y5thk"
+if(choice == 1)
+```
+
+---
+
+# Why Condition Used?
+
+Checks whether user selected View Rooms.
+
+---
+
+# Symbol Meaning
+
+| Symbol | Meaning             |
+| ------ | ------------------- |
+| `==`   | Comparison operator |
+
+---
+
+# 📌 for Loop
+
+```java id="c3a4ef"
+for(int i=0;i<5;i++)
+```
+
+---
+
+# Why Used?
+
+Traverses all floors.
+
+---
+
+# Flow
+
+```text id="n79s6y"
+i = 0 → Floor 1
+i = 1 → Floor 2
+...
+```
+
+---
+
+# Inner for Loop
+
+```java id="lwl8nn"
+for(int j=0;j<10;j++)
+```
+
+---
+
+# Why Used?
+
+Traverses all rooms on each floor.
+
+---
+
+# 📌 Room Availability Condition
+
+```java id="2p1g4d"
+if(room[i][j] == 0)
+```
+
+---
+
+# Why Used?
+
+Checks whether room is free.
+
+---
+
+# Output if Available
+
+```java id="cz9j3o"
+System.out.print(" " + (j+1) + "A");
+```
+
+---
+
+# Meaning of `A`
+
+```text id="29oy95"
+A = Available
+```
+
+---
+
+# Output Example
+
+```text id="7jlwmx"
+1A
+2A
+3A
+```
+
+---
+
+# Else Condition
+
+```java id="78z2yb"
+else
+```
+
+Runs when room already booked.
+
+---
+
+# Output if Booked
+
+```java id="0ul6tq"
+System.out.print(" " + (j+1) + "B");
+```
+
+---
+
+# Meaning of `B`
+
+```text id="wr5k3y"
+B = Booked
+```
+
+---
+
+# 📌 Book Room Option
+
+```java id="j2qz8h"
+else if(choice == 2)
+```
+
+---
+
+# Purpose
+
+Executes room booking process.
+
+---
+
+# Floor Input
+
+```java id="3smg3q"
+int f = sc.nextInt() - 1;
+```
+
+---
+
+# Why `-1` Used?
+
+Array indexing starts from 0.
+
+User enters:
+
+```text id="n2ij9s"
+1
+```
+
+Array index becomes:
+
+```text id="dr2mk3"
+0
+```
+
+---
+
+# 📌 Floor Validation
+
+```java id="32m0xn"
+if(f < 0 || f >= 5)
+```
+
+---
+
+# Why Used?
+
+Checks invalid floor.
+
+---
+
+# Why `||` Used?
+
+OR operator.
+
+Condition true if:
+
+```text id="vpkj18"
+f < 0
+OR
+f >= 5
+```
+
+---
+
+# Output
+
+```text id="6e8ig0"
+You Choose Invalid Floor!
+```
+
+---
+
+# continue Statement
+
+```java id="n51i3v"
+continue;
+```
+
+---
+
+# Why Used?
+
+Skips current iteration and restarts loop.
+
+---
+
+# 📌 Room Number Input
+
+```java id="njd2cn"
+int r = sc.nextInt() -1;
+```
+
+---
+
+# Why `-1` Again?
+
+Converts user room number to array index.
+
+---
+
+# 📌 Room Validation
+
+```java id="mjlwm4"
+if(r < 0 || r >= 10)
+```
+
+---
+
+# Why Used?
+
+Checks invalid room number.
+
+---
+
+# 📌 Booking Condition
+
+```java id="y7hjlwm"
+if(room[f][r] == 0)
+```
+
+---
+
+# Why Used?
+
+Checks whether room is free.
+
+---
+
+# Booking Process
+
+```java id="1tjlwm"
+room[f][r] = 1;
+```
+
+---
+
+# Why `1` Stored?
+
+Marks room as booked.
+
+---
+
+# Internal Memory Change
+
+Before booking:
+
+```text id="jlwm9x"
+room[1][2] = 0
+```
+
+After booking:
+
+```text id="kqjlwm"
+room[1][2] = 1
+```
+
+---
+
+# Success Message
+
+```java id="n7jlwm"
+System.out.println("Room Booked Successfully!");
+```
+
+---
+
+# Already Booked Condition
+
+```java id="b8jlwm"
+System.out.println("Room Already Booked");
+```
+
+---
+
+# Why Used?
+
+Prevents double booking.
+
+---
+
+# 📌 Exit Option
+
+```java id="rxjlwm"
+else if(choice == 3)
+```
+
+---
+
+# Purpose
+
+Stops program.
+
+---
+
+# Output
+
+```text id="4jjlwm"
+ThankYou!
+```
+
+---
+
+# 📌 Invalid Choice
+
+```java id="s9jlwm"
+else
+```
+
+---
+
+# Why Used?
+
+Handles wrong menu input.
+
+---
+
+# Output
+
+```text id="jlwm44"
+Invalid Choice
+```
+
+---
+
+# 📌 Scanner Close
+
+```java id="jlwm55"
+sc.close();
+```
+
+---
+
+# Why Used?
+
+Releases system resources.
+
+---
+
+# 📌 Operators Used
+
+| Operator | Meaning                |   |    |
+| -------- | ---------------------- | - | -- |
+| `=`      | Assignment             |   |    |
+| `==`     | Comparison             |   |    |
+| `        |                        | ` | OR |
+| `<`      | Less than              |   |    |
+| `>=`     | Greater than equal     |   |    |
+| `+`      | Addition/Concatenation |   |    |
+| `-`      | Subtraction            |   |    |
+
+---
+
+# 📌 Symbols Used
+
+| Symbol | Meaning           |
+| ------ | ----------------- |
+| `()`   | Method parameters |
+| `{}`   | Block             |
+| `[]`   | Array             |
+| `;`    | Statement end     |
+| `.`    | Access member     |
+
+---
+
+# 📌 Why Conditions Are Used?
+
+To:
+
+* Check menu choice
+* Validate floor
+* Validate room
+* Check availability
+
+---
+
+# 📌 Why Loops Are Used?
+
+To:
+
+* Repeat menu
+* Display all rooms
+
+---
+
+# 📌 Why Arrays Are Used?
+
+Without arrays:
+
+* Each room needs separate variable.
+
+With arrays:
+
+* All rooms managed efficiently.
+
+---
+
+# 📌 Memory Flow of Entire Program
+
+```text id="jlwm77"
+main() Starts
+      ↓
+Scanner Object Created
+      ↓
+2D Array Created in Memory
+      ↓
+Menu Displayed
+      ↓
+User Input Taken
+      ↓
+Conditions Checked
+      ↓
+Room Status Updated
+      ↓
+Loop Repeats
+      ↓
+Program Ends
+```
+
+---
+
+# 📌 Final One-Line Summary
+
+👉 This Java Hotel Booking System uses Scanner input, 2D arrays, loops, conditions, and array indexing to manage hotel room availability, booking, and room status efficiently.

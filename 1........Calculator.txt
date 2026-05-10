@@ -1,0 +1,1249 @@
+I will explain the **Calculator Java Program** completely because it contains almost all beginner concepts like:
+
+* Scanner
+* Variables
+* Loops
+* Conditions
+* switch-case
+* Exception handling
+* Operators
+* Methods
+* Objects
+* Static
+* Arrays (in `main` arguments)
+* Datatypes
+
+
+# LINE BY LINE EXPLANATION
+
+---
+
+# 1️⃣ Line
+
+```java
+import java.util.Scanner;
+```
+
+---
+
+## Meaning Word by Word
+
+| Word    | Meaning                      |
+| ------- | ---------------------------- |
+| import  | Bring something from library |
+| java    | Main Java package            |
+| util    | Utility package              |
+| Scanner | Input class                  |
+
+---
+
+## Meaning Symbol by Symbol
+
+| Symbol | Meaning              |
+| ------ | -------------------- |
+| .      | Access package/class |
+| ;      | Statement end        |
+
+---
+
+## Why Used?
+
+Java does not automatically know Scanner.
+
+This line imports Scanner class so user input can be taken.
+
+---
+
+## Internal Memory
+
+Java loads Scanner class definition into memory.
+
+---
+
+## Input
+
+No user input.
+
+---
+
+## Output
+
+No output.
+
+---
+
+## If Removed?
+
+Scanner will give error:
+
+```text
+Cannot find symbol Scanner
+```
+
+---
+
+## Real Life Example
+
+Like importing calculator app in mobile before using it.
+
+---
+
+# 2️⃣ Line
+
+```java
+class Calculator
+```
+
+---
+
+## Word Meaning
+
+| Word       | Meaning            |
+| ---------- | ------------------ |
+| class      | Blueprint/template |
+| Calculator | Class name         |
+
+---
+
+## Why Used?
+
+Every Java program must be inside a class.
+
+---
+
+## Internal Working
+
+Java creates a class structure in memory.
+
+---
+
+## If Removed?
+
+Program cannot exist.
+
+---
+
+## Real Life Example
+
+Class = House blueprint.
+
+Object = Real house.
+
+---
+
+# 3️⃣ Line
+
+```java
+public static void main(String[] args)
+```
+
+---
+
+# WORD BY WORD
+
+---
+
+## public
+
+Means accessible everywhere.
+
+### Why Needed?
+
+JVM must access main().
+
+If private → JVM cannot run program.
+
+---
+
+## static
+
+Belongs to class directly.
+
+### Why Needed?
+
+JVM calls main() without object.
+
+Without static:
+
+```java
+Calculator c = new Calculator();
+```
+
+would be needed.
+
+---
+
+## void
+
+Method returns nothing.
+
+---
+
+## main
+
+Starting method of Java program.
+
+Execution starts here.
+
+---
+
+## String[] args
+
+Array of command-line arguments.
+
+---
+
+# SYMBOLS
+
+| Symbol | Meaning           |
+| ------ | ----------------- |
+| ()     | Method parameters |
+| []     | Array             |
+| {}     | Block start/end   |
+
+---
+
+# INTERNAL MEMORY
+
+1. JVM searches main()
+2. Stack memory created
+3. Execution starts
+
+---
+
+# IF REMOVED?
+
+Program cannot run.
+
+---
+
+# REAL LIFE EXAMPLE
+
+main() = Main door of house.
+
+---
+
+# 4️⃣ Line
+
+```java
+Scanner sc = new Scanner(System.in);
+```
+
+---
+
+# WORD BY WORD
+
+| Word      | Meaning        |
+| --------- | -------------- |
+| Scanner   | Class          |
+| sc        | Object name    |
+| =         | Assign         |
+| new       | Create object  |
+| Scanner() | Constructor    |
+| System.in | Keyboard input |
+
+---
+
+# WHY SCANNER?
+
+To take keyboard input.
+
+---
+
+# WHY OBJECT CREATION?
+
+Scanner is a class.
+
+Class must become object before use.
+
+---
+
+# MEMORY FLOW
+
+1. Heap memory allocates Scanner object
+2. `sc` reference stores address
+
+---
+
+# INPUT
+
+Keyboard input.
+
+---
+
+# OUTPUT
+
+No immediate output.
+
+---
+
+# IF REMOVED?
+
+No input possible.
+
+---
+
+# REAL LIFE EXAMPLE
+
+Scanner = Microphone listening to user.
+
+---
+
+# 5️⃣ Line
+
+```java
+char choice = 'y';
+```
+
+---
+
+# WORD MEANING
+
+| Word   | Meaning                   |
+| ------ | ------------------------- |
+| char   | Single character datatype |
+| choice | Variable                  |
+| =      | Assignment                |
+| 'y'    | Character value           |
+
+---
+
+# WHY char?
+
+Only one character needed.
+
+---
+
+# MEMORY
+
+Stores character in stack memory.
+
+---
+
+# IF REMOVED?
+
+Loop condition will fail.
+
+---
+
+# REAL LIFE EXAMPLE
+
+Like yes/no choice button.
+
+---
+
+# 6️⃣ Line
+
+```java
+do
+```
+
+---
+
+# WHY do-while LOOP?
+
+Program must run at least once.
+
+---
+
+# FLOW
+
+1. Execute block
+2. Check condition later
+
+---
+
+# DIFFERENCE
+
+| Loop     | Condition Check |
+| -------- | --------------- |
+| while    | Before          |
+| do-while | After           |
+
+---
+
+# REAL LIFE EXAMPLE
+
+First eat food, then decide more or not.
+
+---
+
+# 7️⃣ Line
+
+```java
+try
+```
+
+---
+
+# WHY USED?
+
+To handle errors safely.
+
+---
+
+# INTERNAL FLOW
+
+Java watches risky code.
+
+If error occurs → jumps to catch block.
+
+---
+
+# IF REMOVED?
+
+Program crashes on invalid input.
+
+---
+
+# REAL LIFE EXAMPLE
+
+Safety helmet before riding bike.
+
+---
+
+# 8️⃣ Line
+
+```java
+System.out.println("Welcome to Calculator World");
+```
+
+---
+
+# WORD MEANING
+
+| Word    | Meaning            |
+| ------- | ------------------ |
+| System  | Java system class  |
+| out     | Output object      |
+| println | Print with newline |
+
+---
+
+# SYMBOLS
+
+| Symbol | Meaning       |
+| ------ | ------------- |
+| .      | Access member |
+| ()     | Method call   |
+| ""     | String        |
+
+---
+
+# OUTPUT
+
+```text
+Welcome to Calculator World
+```
+
+---
+
+# IF REMOVED?
+
+Message not displayed.
+
+---
+
+# REAL LIFE EXAMPLE
+
+Welcome screen in app.
+
+---
+
+# 9️⃣ Line
+
+```java
+double n1 = sc.nextDouble();
+```
+
+---
+
+# WHY double?
+
+Supports decimal numbers.
+
+Example:
+
+```text
+5.5
+10.25
+```
+
+---
+
+# INTERNAL MEMORY
+
+1. User enters value
+2. Scanner reads value
+3. Stored in variable
+
+---
+
+# INPUT
+
+Decimal number.
+
+---
+
+# OUTPUT
+
+No direct output.
+
+---
+
+# IF REMOVED?
+
+First number missing.
+
+---
+
+# 1️⃣0️⃣ Line
+
+```java
+char o = sc.next().charAt(0);
+```
+
+---
+
+# FLOW
+
+1. next() reads input
+2. charAt(0) gets first character
+
+Example:
+
+Input:
+
+```text
++
+```
+
+Stored:
+
+```text
+'+'
+```
+
+---
+
+# WHY charAt(0)?
+
+next() returns String.
+
+Need single character.
+
+---
+
+# IF REMOVED?
+
+Operator cannot be read correctly.
+
+---
+
+# 1️⃣1️⃣ Line
+
+```java
+double result;
+```
+
+---
+
+# WHY USED?
+
+To store final answer.
+
+---
+
+# MEMORY
+
+Space reserved in stack memory.
+
+---
+
+# 1️⃣2️⃣ Line
+
+```java
+switch(o)
+```
+
+---
+
+# WHY switch?
+
+Used for multiple choices.
+
+Cleaner than many if-else.
+
+---
+
+# FLOW
+
+Java checks operator value.
+
+---
+
+# CASES
+
+| Operator | Work           |
+| -------- | -------------- |
+| +        | Addition       |
+| -        | Subtraction    |
+| *        | Multiplication |
+| /        | Division       |
+
+---
+
+# 1️⃣3️⃣ Line
+
+```java
+case '+':
+```
+
+---
+
+# WHY case?
+
+Checks specific value.
+
+---
+
+# 1️⃣4️⃣ Line
+
+```java
+result = n1 + n2;
+```
+
+---
+
+# FLOW
+
+Adds numbers.
+
+Example:
+
+```text
+5 + 3 = 8
+```
+
+---
+
+# 1️⃣5️⃣ Line
+
+```java
+break;
+```
+
+---
+
+# WHY break?
+
+Stops switch execution.
+
+Without break → next case also runs.
+
+---
+
+# REAL LIFE EXAMPLE
+
+Exit from room after work done.
+
+---
+
+# 1️⃣6️⃣ Division Condition
+
+```java
+if(n2 == 0)
+```
+
+---
+
+# WHY USED?
+
+Division by zero invalid.
+
+---
+
+# SYMBOL
+
+| Symbol | Meaning          |
+| ------ | ---------------- |
+| ==     | Compare equality |
+
+---
+
+# IF REMOVED?
+
+Program gives mathematical error.
+
+---
+
+# 1️⃣7️⃣ Line
+
+```java
+continue;
+```
+
+---
+
+# WHY USED?
+
+Skip current loop iteration.
+
+---
+
+# FLOW
+
+Directly goes to next loop cycle.
+
+---
+
+# 1️⃣8️⃣ Line
+
+```java
+catch(Exception e)
+```
+
+---
+
+# WHY USED?
+
+Handles errors.
+
+---
+
+# Exception Meaning
+
+Unexpected runtime problem.
+
+---
+
+# EXAMPLE
+
+User enters:
+
+```text
+abc
+```
+
+instead of number.
+
+---
+
+# FLOW
+
+1. Error occurs
+2. JVM creates Exception object
+3. Control jumps to catch
+
+---
+
+# 1️⃣9️⃣ Line
+
+```java
+while(choice == 'y' || choice == 'Y');
+```
+
+---
+
+# SYMBOLS
+
+| Symbol | Meaning |   |             |
+| ------ | ------- | - | ----------- |
+|        |         |   | OR operator |
+
+---
+
+# FLOW
+
+Loop repeats if:
+
+```text
+y OR Y
+```
+
+---
+
+# 2️⃣0️⃣ Line
+
+```java
+sc.close();
+```
+
+---
+
+# WHY USED?
+
+Releases scanner resources.
+
+---
+
+# INTERNAL MEMORY
+
+Input stream closes.
+
+---
+
+# IMPORTANT KEYWORDS
+
+---
+
+# public
+
+Accessible everywhere.
+
+---
+
+# private
+
+Accessible only inside same class.
+
+---
+
+# protected
+
+Accessible inside package + subclass.
+
+---
+
+# class
+
+Blueprint/template.
+
+---
+
+# static
+
+Belongs to class.
+
+---
+
+# void
+
+Returns nothing.
+
+---
+
+# int
+
+Stores integer.
+
+Example:
+
+```java
+int a = 5;
+```
+
+---
+
+# double
+
+Stores decimal values.
+
+---
+
+# String
+
+Stores text.
+
+---
+
+# new
+
+Creates object.
+
+---
+
+# return
+
+Returns value from method.
+
+---
+
+# this
+
+Current object reference.
+
+---
+
+# super
+
+Parent class reference.
+
+---
+
+# final
+
+Cannot change.
+
+---
+
+# SYMBOLS EXPLAINED
+
+---
+
+# ()
+
+Method parameters/calls.
+
+---
+
+# {}
+
+Block start/end.
+
+---
+
+# []
+
+Array.
+
+---
+
+# ;
+
+Statement end.
+
+---
+
+# .
+
+Access member.
+
+---
+
+# ,
+
+Separates values.
+
+---
+
+# =
+
+Assignment.
+
+---
+
+# ==
+
+Comparison.
+
+---
+
+# *
+
+Multiplication.
+
+---
+
+# ++
+
+Increment by 1.
+
+---
+
+# &&
+
+AND operator.
+
+Both conditions true.
+
+---
+
+# ||
+
+OR operator.
+
+Any one condition true.
+
+---
+
+# TYPES OF CLASSES
+
+---
+
+# 1. Concrete Class
+
+Normal complete class.
+
+```java
+class A
+{
+}
+```
+
+---
+
+# 2. Abstract Class
+
+Incomplete class.
+
+```java
+abstract class Shape
+{
+    abstract void draw();
+}
+```
+
+Reference: 
+
+---
+
+# 3. Final Class
+
+Cannot inherit.
+
+```java
+final class Test
+{
+}
+```
+
+---
+
+# 4. Static Class
+
+Nested class with static keyword.
+
+---
+
+# 5. Inner Class
+
+Class inside another class.
+
+---
+
+# 6. Nested Class
+
+Class inside class.
+
+---
+
+# 7. Anonymous Class
+
+Class without name.
+
+---
+
+# TYPES OF METHODS
+
+---
+
+# Static Method
+
+Belongs to class.
+
+---
+
+# Instance Method
+
+Needs object.
+
+---
+
+# Abstract Method
+
+Method without body.
+
+---
+
+# Final Method
+
+Cannot override.
+
+---
+
+# Synchronized Method
+
+Only one thread accesses at time.
+
+---
+
+# Constructor
+
+Special method for object initialization.
+
+Example:
+
+```java
+Scanner()
+```
+
+---
+
+# Getter and Setter
+
+Used to access private variables safely.
+
+---
+
+# EXCEPTIONS
+
+---
+
+# ArithmeticException
+
+---
+
+## Meaning
+
+Mathematical error.
+
+---
+
+## Example
+
+```java
+int a = 5/0;
+```
+
+---
+
+## Why Occurs?
+
+Division by zero.
+
+---
+
+## Fix
+
+Check denominator before division.
+
+---
+
+## Why Java Gives It?
+
+To stop invalid math operation.
+
+---
+
+# IllegalArgumentException
+
+---
+
+## Meaning
+
+Wrong argument/value passed.
+
+---
+
+## Example
+
+```java
+throw new IllegalArgumentException();
+```
+
+Reference from ATM program: 
+
+---
+
+## Situation
+
+Negative deposit amount.
+
+---
+
+## Fix
+
+Validate input.
+
+---
+
+# WHY ARRAY IS USED
+
+Array stores multiple values.
+
+Example from ATM program:
+
+```java
+String name[] = new String[3];
+```
+
+Reference: 
+
+---
+
+# WHY CONSTRUCTOR IS USED
+
+Initializes object.
+
+Example:
+
+```java
+new Scanner(System.in)
+```
+
+Scanner constructor runs automatically.
+
+---
+
+# WHY OBJECT CREATION IS NEEDED
+
+Class is blueprint only.
+
+Object creates real usable entity.
+
+---
+
+# WHY CONDITIONS ARE USED
+
+To make decisions.
+
+Example:
+
+```java
+if(n2 == 0)
+```
+
+---
+
+# WHY LOOPS ARE USED
+
+To repeat code.
+
+---
+
+# WHY METHODS ARE USED
+
+To divide program into smaller reusable parts.
+
+---
+
+# WHY static IS USED IN main()
+
+JVM calls main directly without object.
+
+---
+
+# WHY public IS USED IN main()
+
+JVM must access it from outside class.
+
+---
+
+# FINAL FLOW OF PROGRAM
+
+```text
+Program Starts
+      ↓
+main() Executes
+      ↓
+Scanner Object Created
+      ↓
+Loop Starts
+      ↓
+Take Inputs
+      ↓
+Check Operator
+      ↓
+Perform Calculation
+      ↓
+Display Result
+      ↓
+Ask Continue?
+      ↓
+Repeat or Exit
+      ↓
+Close Scanner
+      ↓
+Program Ends
+```

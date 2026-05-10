@@ -1,0 +1,372 @@
+# Summary of Library Management Program
+
+Code reference: 
+
+---
+
+# 📌 Purpose of Program
+
+This Java program is a simple **Library Management System**.
+
+It is used to:
+
+* Add books
+* Show books
+* Issue books
+* Return books
+* Count total books
+
+---
+
+# 📌 Main Concepts Used
+
+| Concept         | Purpose                     |
+| --------------- | --------------------------- |
+| Class           | Creates blueprint for books |
+| Object          | Represents each book        |
+| Constructor     | Initializes book data       |
+| Array           | Stores multiple books       |
+| Static Variable | Counts total books          |
+| Static Method   | Displays total books        |
+| Instance Method | Performs book operations    |
+| Scanner         | Takes user input            |
+| Loop            | Repeats menu                |
+| if-else         | Checks user choices         |
+
+---
+
+# 📌 Overall Working
+
+```text id="6sw5vv"
+Start Program
+      ↓
+Create Scanner
+      ↓
+Create Library Array
+      ↓
+Add Default Books
+      ↓
+Show Menu
+      ↓
+Take User Choice
+      ↓
+Perform Operation
+(Add / Show / Issue / Return / Total)
+      ↓
+Repeat Until Exit
+      ↓
+Close Program
+```
+
+---
+
+# 📌 Main Class
+
+```java id="jk6pm6"
+class Library
+```
+
+This class works as a blueprint for every book.
+
+Each object stores:
+
+* Book name
+* Issue status
+
+---
+
+# 📌 Static Variable
+
+```java id="t1z9p3"
+static int totalBooks = 0;
+```
+
+---
+
+## Purpose
+
+Stores total number of books.
+
+---
+
+## Why static?
+
+Because total books belong to whole library, not one object.
+
+All objects share same variable.
+
+---
+
+# 📌 Instance Variables
+
+```java id="xyr4ij"
+String bookName;
+boolean issued = false;
+```
+
+---
+
+## Purpose
+
+| Variable   | Work                |
+| ---------- | ------------------- |
+| `bookName` | Stores name of book |
+| `issued`   | Stores issue status |
+
+---
+
+# 📌 Constructor
+
+```java id="c44rk7"
+Library(String name)
+```
+
+---
+
+## Purpose
+
+Initializes object when created.
+
+---
+
+## Working
+
+```java id="53ijwv"
+bookName = name;
+totalBooks++;
+```
+
+* Stores book name
+* Increases total book count
+
+---
+
+# 📌 Methods Used
+
+---
+
+# 1️⃣ showBook()
+
+```java id="w8n8od"
+void showBook()
+```
+
+Displays:
+
+* Book name
+* Status
+
+Example:
+
+```text id="5smy2l"
+Book: Java
+Status: Available
+```
+
+---
+
+# 2️⃣ issueBook()
+
+```java id="6a2hd9"
+void issueBook()
+```
+
+Changes status to issued.
+
+---
+
+## Condition Used
+
+```java id="y4l7e2"
+if(!issued)
+```
+
+Means:
+
+```text id="4cahbx"
+If book is NOT issued
+```
+
+---
+
+# 3️⃣ returnBook()
+
+```java id="n8lrp9"
+void returnBook()
+```
+
+Returns issued book.
+
+Changes status back to available.
+
+---
+
+# 4️⃣ Static Method
+
+```java id="jmb4ma"
+static void showTotalBooks()
+```
+
+Displays total number of books.
+
+---
+
+# 📌 Array Used
+
+```java id="y44bgo"
+Library[] books = new Library[10];
+```
+
+---
+
+## Purpose
+
+Stores multiple book objects.
+
+---
+
+## Why Array?
+
+Without array:
+
+* Only one book can be stored.
+
+With array:
+
+* Multiple books can be managed.
+
+---
+
+# 📌 Object Creation
+
+```java id="l5t4pd"
+new Library("Java")
+```
+
+Creates new book object.
+
+---
+
+# 📌 Default Books
+
+```java id="g3cg78"
+books[count] = new Library("Java");
+books[count] = new Library("Python");
+```
+
+Program already adds two books initially.
+
+---
+
+# 📌 Menu Operations
+
+| Choice | Operation   |
+| ------ | ----------- |
+| 1      | Add Book    |
+| 2      | Show Books  |
+| 3      | Issue Book  |
+| 4      | Return Book |
+| 5      | Total Books |
+| 6      | Exit        |
+
+---
+
+# 📌 Loop Used
+
+```java id="2h7x76"
+do
+{
+}
+while(choice != 6);
+```
+
+---
+
+## Purpose
+
+Repeats menu until user selects Exit.
+
+---
+
+# 📌 Scanner Used
+
+```java id="pt56yc"
+Scanner sc = new Scanner(System.in);
+```
+
+Used for keyboard input.
+
+---
+
+# 📌 if-else Conditions Used
+
+Used for menu handling.
+
+Example:
+
+```java id="mrmjlwm"
+if(choice == 1)
+```
+
+Checks which operation user selected.
+
+---
+
+# 📌 Datatypes Used
+
+| Datatype  | Purpose                  |
+| --------- | ------------------------ |
+| `int`     | Stores count and choices |
+| `String`  | Stores book name         |
+| `boolean` | Stores issue status      |
+
+---
+
+# 📌 Important OOP Concepts Used
+
+| Concept          | Example                |
+| ---------------- | ---------------------- |
+| Class            | `Library`              |
+| Object           | `new Library()`        |
+| Constructor      | `Library(String name)` |
+| Instance Method  | `issueBook()`          |
+| Static Variable  | `totalBooks`           |
+| Static Method    | `showTotalBooks()`     |
+| Array of Objects | `Library[] books`      |
+
+---
+
+# 📌 Memory Working
+
+## When Object is Created
+
+```java id="vb4fem"
+new Library("Java")
+```
+
+Java:
+
+1. Creates object in heap memory
+2. Stores:
+
+   * bookName
+   * issued
+3. Reference stored in array
+
+---
+
+# 📌 Real Life Example
+
+| Program Part    | Real Life           |
+| --------------- | ------------------- |
+| Class           | Library design      |
+| Object          | Real book           |
+| Array           | Book shelf          |
+| Constructor     | Book registration   |
+| Static variable | Total books counter |
+
+---
+
+# 📌 Final One-Line Summary
+
+👉 This Java Library Management program manages books using classes, objects, constructors, arrays, static members, methods, loops, and conditions to perform add, show, issue, and return operations.

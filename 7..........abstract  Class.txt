@@ -1,0 +1,672 @@
+# Complete Detailed Explanation of Abstract Class Program 
+
+```java
+import java.util.Scanner;
+```
+
+# Line 1 Explanation
+
+## `import`
+
+👉 Dusri package ki classes current program me use karne ke liye.
+
+## `java.util`
+
+👉 Java ki utility package.
+
+## `Scanner`
+
+👉 User input lene ke liye predefined class.
+
+## `;`
+
+👉 Statement end karta hai.
+
+---
+
+```java
+abstract class Shape
+```
+
+# Line 2 Explanation
+
+## `abstract`
+
+👉 `abstract` keyword incomplete class banata hai.
+
+👉 Abstract class ka object directly create nahi kar sakte.
+
+👉 Is class me abstract methods ho sakte hai.
+
+## `class`
+
+👉 Class define karta hai.
+
+## `Shape`
+
+👉 Abstract class ka naam.
+
+# Important
+
+👉 Abstract class rules + normal methods dono rakh sakti hai.
+
+---
+
+```java
+{
+```
+
+👉 Class block start.
+
+---
+
+```java
+abstract void draw();
+```
+
+# Complete Explanation
+
+## `abstract`
+
+👉 Method ka body nahi hoga.
+
+👉 Child class ko implementation dena compulsory hai.
+
+## `void`
+
+👉 Method kuch return nahi karega.
+
+## `draw`
+
+👉 Method name.
+
+## `()`
+
+👉 No parameters.
+
+## `;`
+
+👉 Abstract method ka body nahi hota.
+
+# Important
+
+👉 Abstract method sirf declaration hota hai.
+
+👉 Actual code child class me likha jata hai.
+
+---
+
+```java
+void info()
+```
+
+# Explanation
+
+## `void`
+
+👉 Method kuch return nahi karega.
+
+## `info`
+
+👉 Method name.
+
+# Important
+
+👉 Ye normal method hai abstract nahi.
+
+👉 Iska body present hai.
+
+---
+
+```java
+{
+```
+
+👉 Method block start.
+
+---
+
+```java
+System.out.println("This Is a Shape");
+```
+
+# Complete Breakdown
+
+## `System`
+
+👉 Predefined Java class.
+
+## `out`
+
+👉 Output object.
+
+## `println`
+
+👉 Output print karta hai aur next line me cursor le jata hai.
+
+## `"This Is a Shape"`
+
+👉 String message.
+
+# Output
+
+```text
+This Is a Shape
+```
+
+---
+
+```java
+}
+```
+
+👉 info() method end.
+
+---
+
+```java
+}
+```
+
+👉 Shape abstract class end.
+
+---
+
+```java
+// Abstract method child class ko force karta hai implementation dene ke liye.
+```
+
+# Meaning
+
+👉 Abstract method ka body nahi hota.
+
+👉 Child class ko uska code likhna compulsory hota hai.
+
+---
+
+# Circle Class
+
+```java
+class Circle extends Shape
+```
+
+# Explanation
+
+## `class`
+
+👉 New class create karta hai.
+
+## `Circle`
+
+👉 Child class name.
+
+## `extends`
+
+👉 Inheritance use karta hai.
+
+## `Shape`
+
+👉 Parent abstract class.
+
+# Meaning
+
+👉 Circle class Shape class inherit karti hai.
+
+---
+
+```java
+{
+```
+
+👉 Class block start.
+
+---
+
+```java
+void draw()
+```
+
+# Explanation
+
+👉 Abstract method ka implementation.
+
+👉 Child class compulsory override karti hai.
+
+---
+
+```java
+{
+```
+
+👉 Method block start.
+
+---
+
+```java
+System.out.println("Drawing Circle");
+```
+
+# Output
+
+```text
+Drawing Circle
+```
+
+---
+
+```java
+}
+```
+
+👉 draw() method end.
+
+---
+
+```java
+}
+```
+
+👉 Circle class end.
+
+---
+
+# Main Class
+
+```java
+public class Main
+```
+
+# Explanation
+
+## `public`
+
+👉 JVM class ko access kar sake.
+
+## `class`
+
+👉 Class define karta hai.
+
+## `Main`
+
+👉 Main class name.
+
+---
+
+```java
+{
+```
+
+👉 Class block start.
+
+---
+
+```java
+public static void main(String[] args)
+```
+
+# Complete Explanation
+
+## `public`
+
+👉 JVM access kar sake.
+
+## `static`
+
+👉 Object bina method run ho.
+
+## `void`
+
+👉 Kuch return nahi karta.
+
+## `main`
+
+👉 Program ka starting method.
+
+## `String[] args`
+
+👉 Command line arguments.
+
+---
+
+```java
+{
+```
+
+👉 main method start.
+
+---
+
+```java
+Scanner sc=new Scanner(System.in);
+```
+
+# Complete Explanation
+
+## `Scanner`
+
+👉 Input class.
+
+## `sc`
+
+👉 Object name.
+
+## `new`
+
+👉 Object create karta hai.
+
+## `Scanner(System.in)`
+
+👉 Keyboard input leta hai.
+
+## `System.in`
+
+👉 Standard input stream.
+
+---
+
+```java
+Shape s=new Circle();
+```
+
+# Very Important Line
+
+# Complete Breakdown
+
+## `Shape`
+
+👉 Parent abstract class reference.
+
+## `s`
+
+👉 Reference variable.
+
+## `=`
+
+👉 Assignment operator.
+
+## `new`
+
+👉 Object create karta hai.
+
+## `Circle()`
+
+👉 Circle class object create hota hai.
+
+# Important Concept
+
+# Polymorphism
+
+👉 Parent reference child object hold kar raha hai.
+
+```java
+Shape s = new Circle();
+```
+
+👉 This is runtime polymorphism.
+
+# Important
+
+👉 Abstract class ka object direct create nahi hota.
+
+❌ Wrong:
+
+```java
+Shape s = new Shape();
+```
+
+✅ Correct:
+
+```java
+Shape s = new Circle();
+```
+
+---
+
+```java
+s.info();
+```
+
+# Explanation
+
+👉 Parent abstract class ka normal method call hota hai.
+
+# Output
+
+```text
+This Is a Shape
+```
+
+# Important
+
+👉 Abstract class normal methods bhi rakh sakti hai.
+
+---
+
+```java
+s.draw();
+```
+
+# Explanation
+
+👉 Circle class ka overridden method call hota hai.
+
+# Output
+
+```text
+Drawing Circle
+```
+
+# Important
+
+👉 Runtime pe JVM decide karta hai konsa method call hoga.
+
+---
+
+```java
+// s.info() calls normal method from abstract class, while s.draw() calls implemented abstract method from child class.
+```
+
+# Meaning
+
+## `s.info()`
+
+👉 Parent class ka normal method call karta hai.
+
+## `s.draw()`
+
+👉 Child class implemented method call karta hai.
+
+---
+
+```java
+sc.close();
+```
+
+# Explanation
+
+👉 Scanner close karta hai.
+
+👉 Resource/memory save hoti hai.
+
+---
+
+```java
+}
+```
+
+👉 main method end.
+
+---
+
+```java
+}
+```
+
+👉 Main class end.
+
+---
+
+# 🧠 Important Concepts Used
+
+| Concept           | Meaning                                 |
+| ----------------- | --------------------------------------- |
+| Abstract Class    | Incomplete class                        |
+| Abstract Method   | Method without body                     |
+| Inheritance       | Child class parent ko inherit karti hai |
+| Method Overriding | Child class method redefine karti hai   |
+| Polymorphism      | Parent reference child object           |
+| Scanner           | User input                              |
+| Object Creation   | `new` keyword                           |
+
+---
+
+# 🧠 What is Abstract Class?
+
+👉 Abstract class incomplete class hoti hai.
+
+👉 Iska object direct create nahi kar sakte.
+
+👉 Isme:
+
+✅ Abstract methods ho sakte hai
+✅ Normal methods ho sakte hai
+✅ Variables ho sakte hai
+✅ Constructors ho sakte hai
+
+---
+
+# 🧠 What is Abstract Method?
+
+```java
+abstract void draw();
+```
+
+👉 Method without body.
+
+👉 Sirf declaration hota hai.
+
+👉 Child class implementation degi.
+
+---
+
+# 🧠 Why We Use Abstract Class?
+
+✅ Common properties define karne ke liye
+✅ Partial abstraction ke liye
+✅ Reusability ke liye
+✅ Common rules create karne ke liye
+
+---
+
+# 🧠 Inheritance
+
+```java
+class Circle extends Shape
+```
+
+👉 Circle class Shape class inherit karti hai.
+
+👉 Parent ki properties child me aati hai.
+
+---
+
+# 🧠 Method Overriding
+
+👉 Same method
+👉 Same parameters
+👉 Different implementation
+
+Parent:
+
+```java
+abstract void draw();
+```
+
+Child:
+
+```java
+void draw()
+{
+    System.out.println("Drawing Circle");
+}
+```
+
+---
+
+# 🧠 Polymorphism
+
+```java
+Shape s = new Circle();
+```
+
+👉 Parent reference child object hold karta hai.
+
+👉 Runtime pe actual method decide hota hai.
+
+---
+
+# 🧠 Output
+
+```text
+This Is a Shape
+Drawing Circle
+```
+
+---
+
+# 🧠 Algorithm
+
+1. Start program
+2. Create abstract class Shape
+3. Declare abstract method draw()
+4. Create normal method info()
+5. Create Circle class using inheritance
+6. Implement draw() method
+7. Create Scanner object
+8. Create Circle object using Shape reference
+9. Call info()
+10. Call draw()
+11. Close Scanner
+12. End program
+
+---
+
+# 🧠 Flow
+
+```text
+Start
+  ↓
+Create Abstract Class
+  ↓
+Declare Abstract Method
+  ↓
+Create Child Class
+  ↓
+Override draw()
+  ↓
+Create Object
+  ↓
+Call info()
+  ↓
+Call draw()
+  ↓
+End
+```
+
+---
+
+# 🧠 Difference Between Interface and Abstract Class
+
+| Interface                     | Abstract Class            |
+| ----------------------------- | ------------------------- |
+| Pure abstraction              | Partial abstraction       |
+| implements keyword            | extends keyword           |
+| No constructor                | Constructor possible      |
+| Methods mostly abstract       | Abstract + normal methods |
+| Multiple inheritance possible | Single inheritance        |
+
+---
+
+# 🎯 Final One-Line Summary
+
+👉 This program demonstrates abstraction, inheritance, method overriding, and polymorphism where an abstract method is implemented in a child class and accessed using a parent reference.
