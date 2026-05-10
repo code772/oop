@@ -1,0 +1,249 @@
+import java.util.Scanner;
+
+public class Main
+{
+    public static void main(String[] args)
+   {
+    
+    Scanner sc = new Scanner(System.in);
+    
+    System.out.println("Welcome to Hotel Luxe");
+    
+    int room[][] = new int[5][10];
+    
+    int choice;
+    
+    do
+    {
+        System.out.println("\n Enter your choice");
+        System.out.println("1:View Rooms");
+        System.out.println("2.Book Room");
+        System.out.println("3.Exit");
+        choice=sc.nextInt();
+        
+        if(choice == 1)
+        {
+            
+            sc.nextLine();
+            System.out.println("\n Room Status");
+            
+            for(int i=0;i<5;i++)
+            {
+                System.out.println("Floor No: " +(i+1));
+                System.out.print("Room NO:");
+                for(int j=0;j<10;j++)
+                {
+                    if(room[i][j] == 0)
+                    {
+                        System.out.print(" " + (j+1) + "A");
+                    }
+                    else
+                    {
+                        System.out.print(" " + (j+1) + "B");
+                    }
+                }
+                System.out.println();
+            }
+        }
+        
+        else if(choice == 2)
+        {
+            System.out.print("\n Enter the Floor : ");
+            int f=sc.nextInt() -1;
+            
+            if(f<0 || f>=5)
+            {
+                System.out.println("You Choose Invalid Floor!");
+                continue;
+            }
+            
+            else
+            {
+                System.out.print("Enter Room Number: ");
+                int r = sc.nextInt() -1;
+                if(r < 0 || r >= 10)
+                {
+                    System.out.println("You Choose Invalid Room!");
+                    continue;
+                }
+                else
+                {
+                    if(room[f][r]==0)
+                    {
+                        room[f][r]=1;
+                        System.out.println("Room Booked Successfully!");
+                    }
+                    else
+                    {
+                        System.out.println("Room Already Booked");
+                    }
+                }
+            }
+        }
+        
+        else if(choice == 3)
+        {
+            System.out.println("ThankYou!");
+        }
+            
+        else
+        {
+            System.out.println("Invalid Choice");
+        }
+        System.out.println();
+    }
+    while(choice != 3);
+        
+        sc.close();
+    }
+}
+
+// ```java id="short1"
+// public static void main(String[] args)
+// ```
+
+// 👉 Java program ka starting method hai.
+
+// * `public` → JVM(Java Virtual Machine) access kar sake 
+// * `static` → Object bina method run ho
+// * `void` → Kuch return nahi karta
+// * `main` → Main method
+// * `String[] args` → Command line arguments
+
+// ---
+
+// ```java id="short2"
+// Scanner sc = new Scanner(System.in);
+// ```
+
+// 👉 User se keyboard input lene ke liye Scanner object create karte hai.
+
+// * `Scanner` → Input class
+// * `sc` → Object name
+// * `new` → Object create karta hai
+// * `System.in` → Keyboard input leta hai
+
+
+// Here is the **simple explanation for your Hotel Room Booking System (2D Array program)** 👇
+
+// ---
+
+// # 🧠 Algorithm
+
+// 1. Start program
+// 2. Create Scanner object for input
+// 3. Create 2D array `room[5][10]` and initialize all values to 0
+// 4. Repeat using do-while loop:
+
+//    * Display menu:
+
+//      * View Rooms
+//      * Book Room
+//      * Exit
+// 5. Take user choice
+// 6. If choice = 1:
+
+//    * Loop through all floors and rooms
+//    * If value = 0 → show Available
+//    * If value = 1 → show Booked
+// 7. If choice = 2:
+
+//    * Take floor number
+//    * Take room number
+//    * Check validity
+//    * If room is free (0) → mark as 1 (Booked)
+//    * Else show already booked
+// 8. If choice = 3:
+
+//    * Exit program
+// 9. Repeat until user selects Exit
+// 10. End program
+
+// ---
+
+// # 🔁 Flow of Program
+
+// ```text id="flow1"
+// Start
+//   ↓
+// Initialize 2D Array (Rooms)
+//   ↓
+// Show Menu
+//   ↓
+// User Choice
+//   ↓
+//  ┌───────────────┬────────────────┬─────────────┐
+//  │ View Rooms    │ Book Room      │ Exit        │
+//  └───────────────┴────────────────┴─────────────┘
+//         ↓               ↓               ↓
+//    Show Status     Book Room       End Program
+//         ↓               ↓
+//       Repeat ←──────────┘
+//   ↓
+// End
+// ```
+
+// ---
+
+// # 🛠️ Concepts Used
+
+// | Concept           | Use                      |
+// | ----------------- | ------------------------ |
+// | 2D Array          | Store floors and rooms   |
+// | Loop (for)        | Display all rooms        |
+// | do-while loop     | Repeat menu              |
+// | if-else           | Check booking & validity |
+// | Scanner           | Take user input          |
+// | Array indexing    | Floor & room selection   |
+// | Conditional logic | Book / check room        |
+
+// ---
+
+// # 🏨 Real Life Mapping
+
+// | Code        | Real Life            |
+// | ----------- | -------------------- |
+// | room[5][10] | Hotel floors & rooms |
+// | 0           | Room available       |
+// | 1           | Room booked          |
+// | User input  | Customer booking     |
+// | Loop        | Checking all rooms   |
+
+// ---
+
+// # 🎯 One Line Summary
+
+// 👉 *Program allows user to view hotel rooms, book a room using floor & room number, and track availability using a 2D array.*
+
+// ---
+
+// If you want next step I can also give:
+// ✔ Viva questions
+// ✔ 5-mark exam answer
+// ✔ or corrected final clean code
+
+
+// ```java id="short1"
+// public static void main(String[] args)
+// ```
+
+// 👉 Java program ka starting method hai.
+
+// * `public` → JVM(Java Virtual Machine) access kar sake 
+// * `static` → Object bina method run ho
+// * `void` → Kuch return nahi karta
+// * `main` → Main method
+// * `String[] args` → Command line arguments
+
+// ---
+
+// ```java id="short2"
+// Scanner sc = new Scanner(System.in);
+// ```
+
+// 👉 User se keyboard input lene ke liye Scanner object create karte hai.
+
+// * `Scanner` → Input class
+// * `sc` → Object name
+// * `new` → Object create karta hai
+// * `System.in` → Keyboard input leta hai

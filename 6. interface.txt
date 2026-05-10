@@ -1,0 +1,216 @@
+import java.util.Scanner;
+
+interface Shape
+{
+    void draw();
+}
+
+class Circle implements Shape
+{
+    public void draw()
+    {
+        System.out.println("Drawing Circle");
+    }
+}
+
+class Rectangle implements Shape
+{
+    public void draw()
+    {
+        System.out.println("Drawing Rectangle");
+    }
+}
+
+class Square implements Shape
+{
+    public void draw()
+    {
+        System.out.println("Drawing Square");
+    }
+}
+
+class Oval implements Shape
+{
+    public void draw()
+    {
+        System.out.println("Drawing Oval");
+    }
+}
+
+public class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        
+        Shape s;
+        
+        int choices;
+        
+        do
+        {
+            System.out.println("Enter The shape");
+            System.out.println("1.Circle");
+            System.out.println("2.Rectangle");
+            System.out.println("3.Square");
+            System.out.println("4.Oval");
+            System.out.println("5.Exit");
+            System.out.print("Enter Here: ");
+            choices = sc.nextInt();
+            
+            if(choices == 1)
+            {
+                s=new Circle();
+                s.draw();
+            }
+            
+            else if(choices == 2)
+            {
+                s=new Rectangle();
+                s.draw();
+            }
+            
+            else if(choices == 3)
+            {
+                s=new Square();
+                s.draw();
+            }
+            
+            else if(choices == 4)
+            {
+                s = new Oval();
+                s.draw();
+            }
+            
+            else if(choices == 5)
+            {
+                System.out.println("Thankyou!");
+            }
+            
+            else
+            {
+                System.out.println("Invalid Choices!");
+            }
+          System.out.println();
+        }
+        while(choices != 5);
+        
+        sc.close();
+    }
+}
+
+//  Interface method has no body because it only defines rules; implementing classes provide the actual code.
+
+
+
+// # 🧠 Algorithm
+
+// 1. Start program
+// 2. Define an interface `Shape` with method `draw()`
+// 3. Create multiple classes:
+
+//    * Circle
+//    * Rectangle
+//    * Square
+//    * Oval
+//      Each class implements `Shape` and overrides `draw()` method
+// 4. Create Scanner object for user input
+// 5. Create a reference variable of type `Shape`
+// 6. Repeat using do-while loop:
+
+//    * Display menu of shapes
+//    * Take user choice
+//    * Based on choice:
+
+//      * Create corresponding object
+//      * Call `draw()` method
+// 7. If user selects Exit, terminate loop
+// 8. End program
+
+// ---
+
+// # 🔁 Flow of Program
+
+// ```text id="flow1"
+// Start
+//   ↓
+// Define Interface (Shape)
+//   ↓
+// Define Classes (Circle, Rectangle, Square, Oval)
+//   ↓
+// Create Scanner Object
+//   ↓
+// Show Menu
+//   ↓
+// Take User Choice
+//   ↓
+// Create Object Based on Choice
+//   ↓
+// Call draw() Method
+//   ↓
+// Repeat Until Exit
+//   ↓
+// End
+// ```
+
+// ---
+
+// # 🛠️ Concepts Used
+
+// | Concept       | Use                           |
+// | ------------- | ----------------------------- |
+// | Interface     | Define common rule (draw())   |
+// | implements    | Classes follow interface      |
+// | Polymorphism  | Same method, different output |
+// | Object        | Runtime decision              |
+// | Scanner       | User input                    |
+// | do-while loop | Repeat menu                   |
+// | if-else       | Choice handling               |
+
+// ---
+
+// # 🎯 Key Concept (Important)
+
+// ## 👉 Polymorphism
+
+// * Same method name: `draw()`
+// * Different behavior in each class:
+
+//   * Circle → Drawing Circle
+//   * Rectangle → Drawing Rectangle
+//   * Square → Drawing Square
+//   * Oval → Drawing Oval
+
+// ---
+
+// # 💡 One line summary
+
+// 👉 *Program demonstrates polymorphism using interface where different shapes implement the same draw() method with different outputs.*
+
+// ---
+
+
+// ```java id="short1"
+// public static void main(String[] args)
+// ```
+
+// 👉 Java program ka starting method hai.
+
+// * `public` → JVM(Java Virtual Machine) access kar sake 
+// * `static` → Object bina method run ho
+// * `void` → Kuch return nahi karta
+// * `main` → Main method
+// * `String[] args` → Command line arguments
+
+// ---
+
+// ```java id="short2"
+// Scanner sc = new Scanner(System.in);
+// ```
+
+// 👉 User se keyboard input lene ke liye Scanner object create karte hai.
+
+// * `Scanner` → Input class
+// * `sc` → Object name
+// * `new` → Object create karta hai
+// * `System.in` → Keyboard input leta hai

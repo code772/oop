@@ -1,0 +1,401 @@
+import java.util.Scanner;
+
+class Library {
+
+    static int totalBooks = 0;
+
+    String bookName;
+    boolean issued = false;
+
+    // Parameterized Constructor
+    Library(String name) 
+    {
+        bookName = name;
+        totalBooks++;
+    }
+    
+    // Instance Methods
+    void showBook() 
+    {
+        System.out.println("Book: " + bookName);
+        System.out.println("Status: " + (issued ? "Issued" : "Available"));
+    }
+
+    // Instance Methods
+    void issueBook() 
+    {
+        if (!issued) 
+        {
+            issued = true;
+            System.out.println(bookName + " issued.");
+        } 
+        else 
+        {
+            System.out.println("Already issued.");
+        }
+    }
+
+    // Instance Methods
+    void returnBook() 
+    {
+        if (issued) 
+        {
+            issued = false;
+            System.out.println(bookName + " returned.");
+        } 
+        else 
+        {
+            System.out.println("Book was not issued.");
+        }
+    }
+    
+    // Static Methods
+    static void showTotalBooks() 
+    {
+        System.out.println("Total Books: " + totalBooks);
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        
+        Library[] books = new Library[10];
+        int count = 0;
+
+        books[count] = new Library("Java");
+        count++;
+
+        books[count] = new Library("Python");
+        count++;
+
+        int choice;
+
+        do {
+            System.out.println("\n1.ADD");
+            System.out.println("2.SHOW");
+            System.out.println("3.ISSUE");
+            System.out.println("4.RETURN");
+            System.out.println("5.TOTAL");
+            System.out.println("6.EXIT");
+
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            if (choice == 1) 
+            {
+                System.out.print("Enter the Name : ");
+                String name = sc.nextLine();
+                books[count] = new Library(name);
+                count++;
+                System.out.println("Book Added");
+
+            }
+
+            else if (choice == 2) 
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    System.out.print((i + 1) + ". ");
+                    books[i].showBook();
+                }
+            }
+
+            else if (choice == 3) 
+            {
+                System.out.print("Enter Book No : ");
+                int i = sc.nextInt() - 1;
+                if (i < count) 
+                {
+                    books[i].issueBook();
+                }
+            }
+
+            else if (choice == 4) 
+            {
+                System.out.print("Enter Book No : ");
+                int i = sc.nextInt() - 1;
+                if (i < count) 
+                {
+                    books[i].returnBook();
+                }
+            }
+
+            else if (choice == 5) 
+            {
+                System.out.println("Total Books : " + Library.totalBooks);
+            }
+        }
+        while (choice != 6);
+        System.out.println("Good Bye!");
+        sc.close();
+    }
+}
+
+// 1.Parameterized Constructor
+// A constructor that accepts values/parameters to initialize object data is called a parameterized constructor.
+// 2.showBook() Method
+// A method used to display the details of a book.
+// 3/issueBook() Method
+// A method used to issue a book by changing its status.
+// 4.returnBook() Method
+// A method used to return an issued book and make it available again.
+// 5.showTotalBooks() Method
+// A static method used to display the total number of books.
+// 6.main() Method
+// The main method is the starting point of a Java program from where execution begins.
+
+
+// ```java id="short1"
+// public static void main(String[] args)
+// ```
+
+// 👉 Java program ka starting method hai.
+
+// * `public` → JVM(Java Virtual Machine) access kar sake 
+// * `static` → Object bina method run ho
+// * `void` → Kuch return nahi karta
+// * `main` → Main method
+// * `String[] args` → Command line arguments
+
+// ---
+
+// ```java id="short2"
+// Scanner sc = new Scanner(System.in);
+// ```
+
+// 👉 User se keyboard input lene ke liye Scanner object create karte hai.
+
+// * `Scanner` → Input class
+// * `sc` → Object name
+// * `new` → Object create karta hai
+// * `System.in` → Keyboard input leta hai
+
+
+
+// # 🧠 Algorithm
+
+// ```text id="libalg1"
+// 1.Start
+
+// 2.Create Scanner object
+
+// 3.Create Library array
+
+// 4.Initialize count = 0
+
+// 5.Add two default books
+//       Java
+//       Python
+
+// 6.Display menu
+//       1.ADD
+//       2.SHOW
+//       3.ISSUE
+//       4.RETURN
+//       5.TOTAL
+//       6.EXIT
+
+// 7.Take user choice
+
+// 8.If choice = 1
+//       Input book name
+//       Create new book object
+//       Store in array
+//       Increase count
+
+// 9.If choice = 2
+//       Display all books and status
+
+// 10.If choice = 3
+//        Input book number
+//        Issue selected book
+
+// 11.If choice = 4
+//        Input book number
+//        Return selected book
+
+// 12.If choice = 5
+//        Display total books
+
+// 13.Repeat menu until choice = 6
+
+// 14.Close Scanner
+
+// 15.End
+// ```
+
+// ---
+
+// # 🧠 Flow
+
+// ```text id="libflow1"
+// Start
+//    ↓
+// Create Scanner
+//    ↓
+// Create Library Array
+//    ↓
+// Add Default Books
+//    ↓
+// Show Menu
+//    ↓
+// Take Choice
+//    ↓
+// ┌───────────────┐
+// │ Add Book      │
+// │ Show Books    │
+// │ Issue Book    │
+// │ Return Book   │
+// │ Total Books   │
+// │ Exit          │
+// └───────────────┘
+//    ↓
+// Perform Operation
+//    ↓
+// Show Result
+//    ↓
+// Back To Menu
+//    ↓
+// Exit
+//    ↓
+// End
+// ```
+
+// ---
+
+// # 🧠 What We Use
+
+// | Concept         | Use                  |
+// | --------------- | -------------------- |
+// | Java            | Programming language |
+// | Class           | Blueprint for books  |
+// | Object          | Individual book      |
+// | Array           | Multiple books store |
+// | Constructor     | Initialize book      |
+// | Instance Method | Book operations      |
+// | Static Variable | Count total books    |
+// | Static Method   | Show total books     |
+// | Scanner         | User input           |
+// | Loop            | Repeat menu          |
+// | if-else         | Choice checking      |
+
+// ---
+
+// # 🧠 Concepts Used
+
+// ## Class
+
+// ```java id="libsyn1"
+// class Library
+// ```
+
+// 👉 Book structure create karta hai.
+
+// ---
+
+// ## Object
+
+// ```java id="libsyn2"
+// new Library("Java")
+// ```
+
+// 👉 New book object create karta hai.
+
+// ---
+
+// ## Constructor
+
+// ```java id="libsyn3"
+// Library(String name)
+// ```
+
+// 👉 Object create hote hi value initialize karta hai.
+
+// ---
+
+// ## Array
+
+// ```java id="libsyn4"
+// Library[] books = new Library[10];
+// ```
+
+// 👉 Multiple books store karta hai.
+
+// ---
+
+// ## Static Variable
+
+// ```java id="libsyn5"
+// static int totalBooks = 0;
+// ```
+
+// 👉 Total books count karta hai.
+
+// ---
+
+// ## Instance Method
+
+// ```java id="libsyn6"
+// void issueBook()
+// ```
+
+// 👉 Specific object par kaam karta hai.
+
+// ---
+
+// ## Static Method
+
+// ```java id="libsyn7"
+// static void showTotalBooks()
+// ```
+
+// 👉 Class level method.
+
+// ---
+
+// # 🧠 Overall Working
+
+// ```text id="liboverall1"
+// User Input
+//      ↓
+// Library Object
+//      ↓
+// Book Operations
+//      ↓
+// Display Result
+// ```
+
+// ---
+
+// # 🎯 Final One-Line Summary
+
+// 👉 *This project is a Java Library Management System that manages books using classes, objects, arrays, constructors, static members, and methods.*
+
+
+// ```java id="short1"
+// public static void main(String[] args)
+// ```
+
+// 👉 Java program ka starting method hai.
+
+// * `public` → JVM(Java Virtual Machine) access kar sake 
+// * `static` → Object bina method run ho
+// * `void` → Kuch return nahi karta
+// * `main` → Main method
+// * `String[] args` → Command line arguments
+
+// ---
+
+// ```java id="short2"
+// Scanner sc = new Scanner(System.in);
+// ```
+
+// 👉 User se keyboard input lene ke liye Scanner object create karte hai.
+
+// * `Scanner` → Input class
+// * `sc` → Object name
+// * `new` → Object create karta hai
+// * `System.in` → Keyboard input leta hai

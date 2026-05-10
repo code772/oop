@@ -1,0 +1,491 @@
+import java.sql.*;
+import java.util.Scanner;
+
+public class EmployeeManagement
+{
+    // Database URL
+    // localhost = same computer
+    // 3306 = MySQL default port
+    // company = database name
+    static final String URL =
+    "jdbc:mysql://localhost:3306/company";
+
+    // MySQL username
+    static final String USER = "root";
+
+    // MySQL password
+    static final String PASS = "avcoe";
+
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        try
+        {
+            // Load JDBC Driver
+            // JDBC Driver load karta hai
+            // Iske bina Java MySQL ko identify nahi karega
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Java aur MySQL ka connection create hota hai
+            Connection con =
+            DriverManager.getConnection(
+            URL,
+            USER,
+            PASS);
+
+            while(true)
+            {
+                System.out.println("\n1.Add Employee");
+                System.out.println("2.View Employee");
+                System.out.println("3.Update Employee");
+                System.out.println("4.Delete Employee");
+                System.out.println("5.Exit");
+
+                System.out.print("Enter Choice: ");
+                int ch = sc.nextInt();
+
+                switch(ch)
+                {
+
+                    // ADD EMPLOYEE
+                    case 1:
+
+                        sc.nextLine();
+
+                        System.out.print("Enter ID: ");
+                        int id = sc.nextInt();
+                        sc.nextLine();
+
+                        System.out.print("Enter Name: ");
+                        String name = sc.nextLine();
+
+                        System.out.print("Enter Department: ");
+                        String dept = sc.nextLine();
+
+                        System.out.print("Enter Salary: ");
+                        double salary = sc.nextDouble();
+
+                        try
+                        {
+                            // SQL INSERT query
+                            // ? dynamic values ko represent karta hai
+                            String insert =
+                            "INSERT INTO employee VALUES(?,?,?,?)";
+
+                            // Query prepare karta hai
+                            PreparedStatement ps =
+                            con.prepareStatement(insert);
+
+                            // First ? me id set hota hai
+                            ps.setInt(1, id);
+
+                            // Second ? me name set hota hai
+                            ps.setString(2, name);
+
+                            // Third ? me department set hota hai
+                            ps.setString(3, dept);
+
+                            // Fourth ? me salary set hoti hai
+                            ps.setDouble(4, salary);
+
+                            // Query execute hoti hai
+                            // executeUpdate() insert/update/delete ke liye use hota hai
+                            ps.executeUpdate();
+
+                            System.out.println(
+                            "Employee Added Successfully!");
+                        }
+
+                        catch(Exception e)
+                        {
+                            System.out.println(
+                            "Error Adding Employee!");
+                        }
+
+                        break;
+
+                    // VIEW EMPLOYEE
+                    case 2:
+
+                        try
+                        {
+                            // SQL SELECT query
+                            // Table ka sara data fetch karega
+                            String view =
+                            "SELECT * FROM employee";
+
+                            // Query prepare hoti hai
+                            PreparedStatement ps =
+                            con.prepareStatement(view);
+
+                            // Query execute hoti hai
+                            // executeQuery() SELECT ke liye use hota hai
+                            ResultSet rs =
+                            ps.executeQuery();
+
+                            System.out.println(
+                            "\nID\tNAME\tDEPARTMENT\tSALARY");
+
+                            // ResultSet rows ko one by one read karta hai
+                            while(rs.next())
+                            {
+                                System.out.println(
+                                rs.getInt("id") + "\t" +
+                                rs.getString("name") + "\t" +
+                                rs.getString("department") + "\t" +
+                                rs.getDouble("salary"));
+                            }
+                        }
+
+                        catch(Exception e)
+                        {
+                            System.out.println(
+                            "Error Viewing Employee!");
+                        }
+
+                        break;
+
+                    // UPDATE EMPLOYEE
+                    case 3:
+
+                        System.out.print(
+                        "Enter Employee ID: ");
+
+                        int uid = sc.nextInt();
+                        sc.nextLine();
+
+                        System.out.print(
+                        "Enter New Department: ");
+
+                        String newDept =
+                        sc.nextLine();
+
+                        System.out.print(
+                        "Enter New Salary: ");
+
+                        double newSalary =
+                        sc.nextDouble();
+
+                        try
+                        {
+                            // SQL UPDATE query
+                            String update =
+                            "UPDATE employee SET department=?, salary=? WHERE id=?";
+
+                            // Query prepare
+                            PreparedStatement ps =
+                            con.prepareStatement(update);
+
+                            // First ? me department
+                            ps.setString(1, newDept);
+
+                            // Second ? me salary
+                            ps.setDouble(2, newSalary);
+
+                            // Third ? me employee ID
+                            ps.setInt(3, uid);
+
+                            // Query execute
+                            int rows =
+                            ps.executeUpdate();
+
+                            if(rows > 0)
+                            {
+                                System.out.println(
+                                "Employee Updated!");
+                            }
+
+                            else
+                            {
+                                System.out.println(
+                                "Employee Not Found!");
+                            }
+                        }
+
+                        catch(Exception e)
+                        {
+                            System.out.println(
+                            "Error Updating Employee!");
+                        }
+
+                        break;
+
+                    // DELETE EMPLOYEE
+                    case 4:
+
+                        System.out.print(
+                        "Enter Employee ID: ");
+
+                        int did = sc.nextInt();
+
+                        try
+                        {
+                            // SQL DELETE query
+                            String delete =
+                            "DELETE FROM employee WHERE id=?";
+
+                            // Query prepare
+                            PreparedStatement ps =
+                            con.prepareStatement(delete);
+
+                            // ? me employee ID set
+                            ps.setInt(1, did);
+
+                            // Query execute
+                            int rows =
+                            ps.executeUpdate();
+
+                            if(rows > 0)
+                            {
+                                System.out.println(
+                                "Employee Deleted!");
+                            }
+
+                            else
+                            {
+                                System.out.println(
+                                "Employee Not Found!");
+                            }
+                        }
+
+                        catch(Exception e)
+                        {
+                            System.out.println(
+                            "Error Deleting Employee!");
+                        }
+
+                        break;
+
+                    // EXIT
+                    case 5:
+
+                        System.out.println(
+                        "Exiting...");
+
+                        con.close();
+                        System.exit(0);
+
+                    default:
+
+                        System.out.println(
+                        "Invalid Choice!");
+                }
+            }
+        }
+
+        catch(Exception e)
+        {
+            System.out.println(
+            "Connection Error: " +
+            e.getMessage());
+        }
+    }
+}
+
+
+// CREATE DATABASE company;
+
+// USE company;
+
+// CREATE TABLE employee
+// (
+//     id INT PRIMARY KEY,
+//     name VARCHAR(50),
+//     department VARCHAR(50),
+//     salary DOUBLE
+// );
+
+// SELECT * FROM employee;
+
+// javac -cp ".;mysql-connector-j-9.7.0.jar" EmployeeManagement.java
+// java -cp ".;mysql-connector-j-9.7.0.jar" EmployeeManagement
+
+
+// 🧠 Algorithm
+
+// 1.Start
+
+// 2.Load JDBC Driver
+
+// 3.Connect Java with MySQL database
+
+// 4.Show Menu:
+//    1.Add Employee
+//    2.View Employee
+//    3.Update Employee
+//    4.Delete Employee
+//    5.Exit
+
+// 5.Take user choice
+
+// 6.If choice = 1
+//      Take employee ID, name,
+//      department and salary
+//      Insert record into database
+
+// 7.If choice = 2
+//      Fetch all employee records
+//      Display records
+
+// 8.If choice = 3
+//      Take employee ID
+//      Take new department
+//      Take new salary
+//      Update record in database
+
+// 9.If choice = 4
+//      Take employee ID
+//      Delete record from database
+
+// 10.If choice = 5
+//       Close connection
+//       Stop program
+
+// 11.Repeat menu until user exits
+
+// 12.End
+
+
+
+// 🧠 Flow
+
+// Start
+//   ↓
+// Load JDBC Driver
+//   ↓
+// Connect MySQL Database
+//   ↓
+// Show Menu
+//   ↓
+// Take User Choice
+//   ↓
+// ┌────────────────────┐
+// │ Add Employee       │
+// │ View Employee      │
+// │ Update Employee    │
+// │ Delete Employee    │
+// │ Exit               │
+// └────────────────────┘
+//   ↓
+// Execute SQL Query
+//   ↓
+// Show Result
+//   ↓
+// Back To Menu
+//   ↓
+// Exit
+
+
+
+// 🧠 What We Use
+
+// Java               → Main programming language
+// MySQL              → Database
+// JDBC               → Connect Java with MySQL
+// Scanner            → User input
+// Connection         → Database connection
+// PreparedStatement  → Execute SQL queries safely
+// ResultSet          → Store SELECT query result
+// executeUpdate()    → Insert, Update, Delete
+// executeQuery()     → Select records
+// Switch Case        → Menu handling
+// Loop               → Repeat menu
+// Exception Handling → Handle errors
+
+
+
+// 🧠 JDBC Components Used
+
+// DriverManager
+// → Creates database connection
+
+// Connection
+// → Connects Java and MySQL
+
+// PreparedStatement
+// → Sends SQL query safely
+
+// ResultSet
+// → Reads database records
+
+
+
+// 🧠 SQL Queries Used
+
+// INSERT
+// INSERT INTO employee VALUES(?,?,?,?)
+
+// SELECT
+// SELECT * FROM employee
+
+// UPDATE
+// UPDATE employee
+// SET department=?, salary=?
+// WHERE id=?
+
+// DELETE
+// DELETE FROM employee WHERE id=?
+
+
+
+// 🧠 PreparedStatement Use
+
+// PreparedStatement ps =
+// con.prepareStatement(query);
+
+// Used for:
+// ✔ Safe query execution
+// ✔ Dynamic values
+// ✔ SQL injection prevention
+
+// Prepared Statement
+// Prepared Statement is a JDBC interface used to execute parameterized SQL queries securely and prevent SQL Injection attacks.
+
+// JDBC (Java Database Connectivity) is an API used to connect Java applications with databases and execute SQL queries.
+
+// 🧠 Overall Working
+
+// Java Program
+//      ↓
+// JDBC Driver
+//      ↓
+// MySQL Database
+//      ↓
+// Employee Table
+
+
+
+// 🎯 Final One-Line Summary
+
+// This project is a Java JDBC Employee
+// Management System that performs
+// add, view, update, and delete
+// operations on a MySQL database
+// using PreparedStatement and
+// JDBC connectivity.
+
+// ```java id="short1"
+// public static void main(String[] args)
+// ```
+
+// 👉 Java program ka starting method hai.
+
+// * `public` → JVM(Java Virtual Machine) access kar sake 
+// * `static` → Object bina method run ho
+// * `void` → Kuch return nahi karta
+// * `main` → Main method
+// * `String[] args` → Command line arguments
+
+// ---
+
+// ```java id="short2"
+// Scanner sc = new Scanner(System.in);
+// ```
+
+// 👉 User se keyboard input lene ke liye Scanner object create karte hai.
+
+// * `Scanner` → Input class
+// * `sc` → Object name
+// * `new` → Object create karta hai
+// * `System.in` → Keyboard input leta hai

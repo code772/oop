@@ -1,0 +1,335 @@
+import java.util.Scanner;
+
+class Calculator {
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        
+        char choice = 'y';
+        
+        do
+        {
+            try
+            {
+                System.out.println("Welcome to Calculator World");
+                
+                System.out.print("Enter First Numaber ");
+                double n1=sc.nextDouble();
+                
+                System.out.print("Enter Operator (+,-,*,/) ");
+                char o=sc.next().charAt(0);
+                
+                System.out.print("Enter Second Number ");
+                double n2=sc.nextDouble();
+                
+                double result;
+                
+                switch(o)
+                {
+                    case '+':
+                        result=n1+n2;
+                        break;
+                        
+                    case'-':
+                        result=n1-n2;
+                        break;
+                        
+                    case'*':
+                        result=n1*n2;
+                        break;
+                        
+                    case'/':
+                        if(n2==0)
+                        {
+                            System.out.println("Cannot divide by Zero");
+                            continue;
+                        }
+                        result=n1/n2;
+                        break;
+                        
+                    default:
+                       System.out.println("Invalid Operator");
+                       System.out.println();
+                       continue;
+                }
+                System.out.println("Result: " + result);
+            }
+            catch(Exception e)
+            {
+                System.out.println("Invalid ! Please check the Mistake");
+                sc.nextLine();
+            }
+            
+            System.out.print("Do you want to Perform another Operation ? ");
+            choice=sc.next().charAt(0);
+            System.out.println();
+        }
+        while(choice== 'y' || choice== 'Y');
+        
+        System.out.println("Calculator Closed");
+        System.out.println();
+        sc.close();
+    }
+}
+
+
+// # 🧠 Algorithm
+
+// ```text id="cal1"
+// 1.Start
+
+// 2.Create Scanner object
+
+// 3.Set choice = 'y'
+
+// 4.Start do-while loop
+
+// 5.Display calculator message
+
+// 6.Take first number input
+
+// 7.Take operator input
+
+// 8.Take second number input
+
+// 9.Check operator using switch case
+
+// 10.If operator is +
+//         Add numbers
+
+// 11.If operator is -
+//         Subtract numbers
+
+// 12.If operator is *
+//         Multiply numbers
+
+// 13.If operator is /
+//         Check second number
+//         If number = 0
+//              Show error
+//         Else
+//              Divide numbers
+
+// 14.If operator invalid
+//         Show invalid operator message
+
+// 15.Display result
+
+// 16.Handle invalid input using try-catch
+
+// 17.Ask user to continue
+
+// 18.Repeat loop until user enters anything except y/Y
+
+// 19.Close scanner
+
+// 20.End
+// ```
+
+// ---
+
+// # 🧠 Flow
+
+// ```text id="cal2"
+// Start
+//    ↓
+// Create Scanner
+//    ↓
+// Start Loop
+//    ↓
+// Take First Number
+//    ↓
+// Take Operator
+//    ↓
+// Take Second Number
+//    ↓
+// Switch Case
+// (+ - * /)
+//    ↓
+// Perform Calculation
+//    ↓
+// Show Result
+//    ↓
+// Exception Handling
+//    ↓
+// Ask Continue?
+//    ↓
+// Yes → Repeat
+// No  → Exit
+//    ↓
+// Close Calculator
+//    ↓
+// End
+// ```
+
+// ---
+
+// # 🧠 What We Use
+
+// | Concept              | Use                    |
+// | -------------------- | ---------------------- |
+// | Java                 | Programming language   |
+// | Scanner              | User input             |
+// | Variables            | Store numbers/result   |
+// | switch-case          | Operator selection     |
+// | do-while loop        | Repeat calculator      |
+// | if statement         | Division by zero check |
+// | try-catch            | Error handling         |
+// | continue             | Skip invalid operation |
+// | Arithmetic Operators | + - * /                |
+
+// ---
+
+// # 🧠 Important Concepts Used
+
+// ## Scanner
+
+// ```java id="cal3"
+// Scanner sc = new Scanner(System.in);
+// ```
+
+// 👉 User input lene ke liye.
+
+// ---
+
+// ## do-while Loop
+
+// ```java id="cal4"
+// do
+// {
+    
+// }
+// while(choice == 'y' || choice == 'Y');
+// ```
+
+// 👉 Calculator ko repeat karne ke liye.
+
+// ---
+
+// ## switch-case
+
+// ```java id="cal5"
+// switch(o)
+// ```
+
+// 👉 Operator check karta hai.
+
+// ---
+
+// ## try-catch
+
+// ```java id="cal6"
+// try
+// {
+    
+// }
+// catch(Exception e)
+// {
+    
+// }
+// ```
+
+// 👉 Invalid input errors handle karta hai.
+
+// ---
+
+// ## continue
+
+// ```java id="cal7"
+// continue;
+// ```
+
+// 👉 Current iteration skip karke next loop start karta hai.
+
+// ---
+
+// # 🧠 Operators Used
+
+// | Operator | Work           |
+// | -------- | -------------- |
+// | +        | Addition       |
+// | -        | Subtraction    |
+// | *        | Multiplication |
+// | /        | Division       |
+
+// ---
+
+// # 🧠 Exception Handling
+
+// | Exception Situation | Handling     |
+// | ------------------- | ------------ |
+// | Wrong input         | catch block  |
+// | Divide by zero      | if condition |
+
+// ---
+
+// # 🧠 Overall Working
+
+// ```text id="cal8"
+// User Input
+//     ↓
+// Operator Selection
+//     ↓
+// Calculation
+//     ↓
+// Result Display
+//     ↓
+// Repeat or Exit
+// ```
+
+// ---
+
+// # 🎯 Final One-Line Summary
+
+// 👉 *This project is a Java Calculator program that performs arithmetic operations using switch-case, loops, and exception handling for error-free execution.*
+
+//         ```java id="short1"
+// public static void main(String[] args)
+// ```
+
+// 👉 Java program ka starting method hai.
+
+// * `public` → JVM(Java Virtual Machine) access kar sake 
+// * `static` → Object bina method run ho
+// * `void` → Kuch return nahi karta
+// * `main` → Main method
+// * `String[] args` → Command line arguments
+
+// ---
+
+// ```java id="short2"
+// Scanner sc = new Scanner(System.in);
+// ```
+
+// 👉 User se keyboard input lene ke liye Scanner object create karte hai.
+
+// * `Scanner` → Input class
+// * `sc` → Object name
+// * `new` → Object create karta hai
+// * `System.in` → Keyboard input leta hai
+
+
+// ```java id="short1"
+// public static void main(String[] args)
+// ```
+
+// 👉 Java program ka starting method hai.
+
+// * `public` → JVM(Java Virtual Machine) access kar sake 
+// * `static` → Object bina method run ho
+// * `void` → Kuch return nahi karta
+// * `main` → Main method
+// * `String[] args` → Command line arguments
+
+// ---
+
+// ```java id="short2"
+// Scanner sc = new Scanner(System.in);
+// ```
+
+// 👉 User se keyboard input lene ke liye Scanner object create karte hai.
+
+// * `Scanner` → Input class
+// * `sc` → Object name
+// * `new` → Object create karta hai
+// * `System.in` → Keyboard input leta hai

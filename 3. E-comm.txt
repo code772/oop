@@ -1,0 +1,191 @@
+import java.util.Scanner;
+
+class Product
+{
+    String Product_Name;
+    double Price;
+    int Quantity;
+    
+    Product(String n,double p,int q)
+    {
+        Product_Name=n;
+        Price=p;
+        Quantity=q;
+    }
+    
+    void bill()
+    {
+        double total=Price * Quantity;
+        double discount = 0;
+        
+        if(total > 10000)
+        {
+            discount = total * 0.10;
+        }
+        
+        double ftotal= total - discount;
+        
+        System.out.println("Invoice");
+        System.out.println("Product Name : " + Product_Name);
+        System.out.println("Price : " + Price);
+        System.out.println("Quantity : " + Quantity);
+        System.out.println("Total : " + total);
+        System.out.println("Discount : " + discount);
+        System.out.println("Final Amount : " + ftotal);
+    }
+}
+
+public class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc=new Scanner(System.in);
+        
+        char c;
+        
+        do
+        {
+            
+            System.out.print("Enter Product name : ");
+            String name=sc.nextLine();
+            
+            System.out.print("Enter Price : ");
+            double price=sc.nextDouble();
+            
+            System.out.print("Enter Product Quantity : ");
+            int quantity=sc.nextInt();
+            sc.nextLine();
+            
+            Product p =new Product(name,price,quantity);
+            
+            p.bill();
+            
+            System.out.print("Do you want To ADD Another Product In your cart ? ");
+            c = sc.next().charAt(0);
+            
+            sc.nextLine();
+        }
+        while(c== 'y' || c== 'Y');
+        System.out.println("Thankyou ! \n Visit Again");
+        
+    }
+}
+
+// # Algorithm
+
+// 1. Start the program.
+// 2. Create Scanner object for input.
+// 3. Repeat using do-while loop:
+
+//    * Enter product name.
+//    * Enter price.
+//    * Enter quantity.
+// 4. Create Product object using constructor.
+// 5. Calculate total amount:
+
+//    * `total = price × quantity`
+// 6. Check discount condition:
+
+//    * If total > 10000
+//    * Apply 10% discount.
+// 7. Calculate final amount:
+
+//    * `final amount = total - discount`
+// 8. Display invoice details.
+// 9. Ask user whether to continue or not.
+// 10. If user enters `y` or `Y`, repeat process.
+// 11. Otherwise terminate program.
+// 12. End.
+
+// ---
+
+// # Flow of Program
+
+// ```text id="czsl9q"
+// Start
+//    ↓
+// Take Product Input
+//    ↓
+// Create Object
+//    ↓
+// Calculate Total
+//    ↓
+// Check Discount Condition
+//    ↓
+// Generate Invoice
+//    ↓
+// Ask Continue?
+//    ↓
+// Yes → Repeat
+// No  → End
+// ```
+
+// ---
+
+// # Concepts Used
+
+// | Concept              | Use                             |
+// | -------------------- | ------------------------------- |
+// | Class                | To create Product structure     |
+// | Object               | To access product data          |
+// | Constructor          | To initialize product details   |
+// | Method               | To generate invoice             |
+// | Scanner              | To take user input              |
+// | if condition         | To apply discount               |
+// | do-while loop        | To repeat program               |
+// | Variables            | To store data                   |
+// | Arithmetic operators | To calculate total and discount |
+
+// ---
+
+// # Constructor Used
+
+// ### Parameterized Constructor
+
+// ```java id="lwl0y5"
+// Product(String n,double p,int q)
+// ```
+
+// Used to initialize:
+
+// * product name
+// * price
+// * quantity
+
+// ---
+
+// # Method Used
+
+// ### `bill()`
+
+// Used to calculate total, apply discount, and display invoice.
+
+// ### `main()`
+
+// Starting point of the program.
+
+
+// ```java id="short1"
+// public static void main(String[] args)
+// ```
+
+// 👉 Java program ka starting method hai.
+
+// * `public` → JVM(Java Virtual Machine) access kar sake 
+// * `static` → Object bina method run ho
+// * `void` → Kuch return nahi karta
+// * `main` → Main method
+// * `String[] args` → Command line arguments
+
+// ---
+
+// ```java id="short2"
+// Scanner sc = new Scanner(System.in);
+// ```
+
+// 👉 User se keyboard input lene ke liye Scanner object create karte hai.
+
+// * `Scanner` → Input class
+// * `sc` → Object name
+// * `new` → Object create karta hai
+// * `System.in` → Keyboard input leta hai

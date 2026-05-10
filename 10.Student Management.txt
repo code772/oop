@@ -1,0 +1,578 @@
+import java.sql.*; // JDBC classes import karne ke liye
+import java.util.Scanner; // User input lene ke liye
+
+public class StudentManagement
+{
+    // Database URL
+    // jdbc:mysql://localhost:3306/studentdb
+    // localhost = same system
+    // 3306 = MySQL default port
+    // studentdb = database name
+    static final String URL =
+    "jdbc:mysql://localhost:3306/studentdb";
+
+    // MySQL username
+    static final String USER = "root";
+
+    // MySQL password
+    static final String PASS = "@apurva16@";
+
+    public static void main(String[] args)
+    {
+        // Scanner object input lene ke liye
+        Scanner sc = new Scanner(System.in);
+
+        try
+        {
+            // JDBC Driver load karta hai
+            // Java ko MySQL driver identify karne ke liye
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Database connection create karta hai
+            Connection con =
+            DriverManager.getConnection(
+            URL,
+            USER,
+            PASS);
+
+            // Auto commit OFF
+            // commit manually karenge
+            con.setAutoCommit(false);
+
+            // Infinite loop
+            // Menu baar baar show hoga
+            while(true)
+            {
+                // Menu display
+                System.out.println("\n1.Add Student");
+                System.out.println("2.View Student");
+                System.out.println("3.Update Student");
+                System.out.println("4.Delete Student");
+                System.out.println("5.Exit");
+
+                // User choice input
+                System.out.print("Enter Choice: ");
+                int ch = sc.nextInt();
+
+                // Choice ke according operation chalega
+                switch(ch)
+                {
+
+                    // =====================
+                    // ADD STUDENT
+                    // =====================
+                    case 1:
+
+                        // nextInt ke baad enter remove
+                        sc.nextLine();
+
+                        // Student ID input
+                        System.out.print("Enter ID: ");
+                        int id = sc.nextInt();
+
+                        sc.nextLine();
+
+                        // Student name input
+                        System.out.print("Enter Name: ");
+                        String name = sc.nextLine();
+
+                        // Student age input
+                        System.out.print("Enter Age: ");
+                        int age = sc.nextInt();
+
+                        sc.nextLine();
+
+                        // Student department input
+                        System.out.print("Enter Department: ");
+                        String dept = sc.nextLine();
+
+                        try
+                        {
+                            // SQL INSERT query
+                            // ? placeholders dynamic values ke liye
+                            String insert =
+                            "INSERT INTO student VALUES(?,?,?,?)";
+
+                            // Query prepare karta hai
+                            PreparedStatement ps =
+                            con.prepareStatement(insert);
+
+                            // First ? me id set
+                            ps.setInt(1, id);
+
+                            // Second ? me name set
+                            ps.setString(2, name);
+
+                            // Third ? me age set
+                            ps.setInt(3, age);
+
+                            // Fourth ? me department set
+                            ps.setString(4, dept);
+
+                            // Query execute
+                            // executeUpdate() insert/update/delete ke liye
+                            ps.executeUpdate();
+
+                            // Changes permanently save
+                            con.commit();
+
+                            System.out.println(
+                            "Student Added!");
+                        }
+
+                        catch(Exception e)
+                        {
+                            // Error aane par changes undo
+                            con.rollback();
+
+                            System.out.println(
+                            "Error Adding Student!");
+                        }
+
+                        break;
+
+                    // =====================
+                    // VIEW STUDENT
+                    // =====================
+                    case 2:
+
+                        try
+                        {
+                            // SQL SELECT query
+                            String view =
+                            "SELECT * FROM student";
+
+                            // Query prepare
+                            PreparedStatement ps =
+                            con.prepareStatement(view);
+
+                            // Query execute
+                            // executeQuery() SELECT ke liye
+                            ResultSet rs =
+                            ps.executeQuery();
+
+                            // Table heading
+                            System.out.println(
+                            "\nID\tNAME\tAGE\tDEPARTMENT");
+
+                            // ResultSet rows ko one by one read karta hai
+                            while(rs.next())
+                            {
+                                // Column values print
+                                System.out.println(
+                                rs.getInt("id") + "\t" +
+                                rs.getString("name") + "\t" +
+                                rs.getInt("age") + "\t" +
+                                rs.getString("department"));
+                            }
+                        }
+
+                        catch(Exception e)
+                        {
+                            System.out.println(
+                            "Error Viewing Students!");
+                        }
+
+                        break;
+
+                    // =====================
+                    // UPDATE STUDENT
+                    // =====================
+                    case 3:
+
+                        // Student ID input
+                        System.out.print(
+                        "Enter Student ID: ");
+
+                        int uid = sc.nextInt();
+
+                        sc.nextLine();
+
+                        // New department input
+                        System.out.print(
+                        "Enter New Department: ");
+
+                        String newDept =
+                        sc.nextLine();
+
+                        try
+                        {
+                            // SQL UPDATE query
+                            String update =
+                            "UPDATE student SET department=? WHERE id=?";
+
+                            // Query prepare
+                            PreparedStatement ps =
+                            con.prepareStatement(update);
+
+                            // First ? me department
+                            ps.setString(1, newDept);
+
+                            // Second ? me id
+                            ps.setInt(2, uid);
+
+                            // Query execute
+                            int rows =
+                            ps.executeUpdate();
+
+                            // Agar row update hui
+                            if(rows > 0)
+                            {
+                                // Save changes
+                                con.commit();
+
+                                System.out.println(
+                                "Department Updated!");
+                            }
+
+                            else
+                            {
+                                System.out.println(
+                                "Student Not Found!");
+                            }
+                        }
+
+                        catch(Exception e)
+                        {
+                            // Error par rollback
+                            con.rollback();
+
+                            System.out.println(
+                            "Error Updating Student!");
+                        }
+
+                        break;
+
+                    // =====================
+                    // DELETE STUDENT
+                    // =====================
+                    case 4:
+
+                        // Student ID input
+                        System.out.print(
+                        "Enter Student ID: ");
+
+                        int did = sc.nextInt();
+
+                        try
+                        {
+                            // SQL DELETE query
+                            String delete =
+                            "DELETE FROM student WHERE id=?";
+
+                            // Query prepare
+                            PreparedStatement ps =
+                            con.prepareStatement(delete);
+
+                            // ? me id set
+                            ps.setInt(1, did);
+
+                            // Query execute
+                            int rows =
+                            ps.executeUpdate();
+
+                            // Agar delete successful hua
+                            if(rows > 0)
+                            {
+                                // Save changes
+                                con.commit();
+
+                                System.out.println(
+                                "Student Deleted!");
+                            }
+
+                            else
+                            {
+                                System.out.println(
+                                "Student Not Found!");
+                            }
+                        }
+
+                        catch(Exception e)
+                        {
+                            // Error par undo
+                            con.rollback();
+
+                            System.out.println(
+                            "Error Deleting Student!");
+                        }
+
+                        break;
+
+                    // =====================
+                    // EXIT
+                    // =====================
+                    case 5:
+
+                        // Database connection close
+                        con.close();
+
+                        System.out.println(
+                        "Exiting...");
+
+                        // Program terminate
+                        System.exit(0);
+
+                    // Invalid choice
+                    default:
+
+                        System.out.println(
+                        "Invalid Choice!");
+                }
+            }
+        }
+
+        catch(Exception e)
+        {
+            // Connection ya driver error handle karta hai
+            System.out.println(
+            "Connection Error: " +
+            e.getMessage());
+        }
+    }
+}
+
+// CREATE DATABASE studentdb;
+
+// USE studentdb;
+
+// CREATE TABLE student
+// (
+//     id INT PRIMARY KEY,
+//     name VARCHAR(50),
+//     age INT,
+//     department VARCHAR(50)
+// );
+
+// SELECT * FROM student;
+
+// javac -cp ".;mysql-connector-j-9.7.0.jar" StudentManagement.java
+// java -cp ".;mysql-connector-j-9.7.0.jar" StudentManagement
+
+// # 🧠 Algorithm
+
+// ```text id="alg1"
+// 1.Start
+
+// 2.Import JDBC and Scanner packages
+
+// 3.Load JDBC Driver
+
+// 4.Connect Java application with MySQL database
+
+// 5.Disable auto commit for transaction management
+
+// 6.Display menu
+//    1.Add Student
+//    2.View Student
+//    3.Update Student
+//    4.Delete Student
+//    5.Exit
+
+// 7.Take user choice
+
+// 8.If choice = 1
+//       Input student details
+//       Execute INSERT query
+//       Commit transaction
+
+// 9.If choice = 2
+//       Execute SELECT query
+//       Display student records
+
+// 10.If choice = 3
+//        Input student ID and new department
+//        Execute UPDATE query
+//        Commit transaction
+
+// 11.If choice = 4
+//        Input student ID
+//        Execute DELETE query
+//        Commit transaction
+
+// 12.If any error occurs
+//        Rollback transaction
+//        Show error message
+
+// 13.Repeat menu until user exits
+
+// 14.Close database connection
+
+// 15.End
+// ```
+
+// ---
+
+// # 🧠 Flow
+
+// ```text id="flow1"
+// Start
+//    ↓
+// Load JDBC Driver
+//    ↓
+// Connect Database
+//    ↓
+// AutoCommit OFF
+//    ↓
+// Show Menu
+//    ↓
+// Take User Choice
+//    ↓
+// CRUD Operations
+// (Add / View / Update / Delete)
+//    ↓
+// Execute SQL Query
+//    ↓
+// Commit / Rollback
+//    ↓
+// Back To Menu
+//    ↓
+// Exit
+//    ↓
+// Close Connection
+//    ↓
+// End
+// ```
+
+// ---
+
+// # 🧠 What We Use
+
+// | Concept            | Use                                 |
+// | ------------------ | ----------------------------------- |
+// | Java               | Application development             |
+// | MySQL              | Database storage                    |
+// | JDBC               | Java-MySQL connection               |
+// | Scanner            | User input                          |
+// | Connection         | Database connection create          |
+// | DriverManager      | Database connect karne ke liye      |
+// | PreparedStatement  | Secure SQL queries                  |
+// | ResultSet          | Database records read karne ke liye |
+// | executeUpdate()    | INSERT, UPDATE, DELETE              |
+// | executeQuery()     | SELECT query                        |
+// | commit()           | Changes permanently save            |
+// | rollback()         | Error hone par undo                 |
+// | Exception Handling | Errors handle karne ke liye         |
+// | switch-case        | Menu operations                     |
+// | while loop         | Program repeat karne ke liye        |
+
+// ---
+
+// # 🧠 CRUD Meaning
+
+// | Operation | SQL    |
+// | --------- | ------ |
+// | Create    | INSERT |
+// | Read      | SELECT |
+// | Update    | UPDATE |
+// | Delete    | DELETE |
+
+// ---
+
+// # 🧠 Important JDBC Syntax
+
+// ## Load Driver
+
+// ```java id="syn1"
+// Class.forName("com.mysql.cj.jdbc.Driver");
+// ```
+
+// 👉 JDBC driver load karta hai.
+
+// ---
+
+// ## Database Connection
+
+// ```java id="syn2"
+// Connection con =
+// DriverManager.getConnection(
+// URL,
+// USER,
+// PASS);
+// ```
+
+// 👉 Java ko MySQL se connect karta hai.
+
+// ---
+
+// ## PreparedStatement
+
+// ```java id="syn3"
+// PreparedStatement ps =
+// con.prepareStatement(query);
+// ```
+
+// 👉 Secure query execute karta hai.
+
+// ---
+
+// ## Execute Update
+
+// ```java id="syn4"
+// ps.executeUpdate();
+// ```
+
+// 👉 INSERT / UPDATE / DELETE execute karta hai.
+
+// ---
+
+// ## Execute Query
+
+// ```java id="syn5"
+// ResultSet rs =
+// ps.executeQuery();
+// ```
+
+// 👉 SELECT query execute karta hai.
+
+// ---
+
+// ## Commit
+
+// ```java id="syn6"
+// con.commit();
+// ```
+
+// 👉 Database me changes permanently save karta hai.
+
+// ---
+
+// ## Rollback
+
+// ```java id="syn7"
+// con.rollback();
+// ```
+
+// 👉 Error hone par changes undo karta hai.
+
+// ---
+
+// # 🧠 Viva One-Line Answer
+
+// 👉 *This project is a JDBC-based Student Management System that performs CRUD operations using MySQL database, PreparedStatement, transaction management, and exception handling.*
+
+
+// ```java id="short1"
+// public static void main(String[] args)
+// ```
+
+// 👉 Java program ka starting method hai.
+
+// * `public` → JVM(Java Virtual Machine) access kar sake 
+// * `static` → Object bina method run ho
+// * `void` → Kuch return nahi karta
+// * `main` → Main method
+// * `String[] args` → Command line arguments
+
+// ---
+
+// ```java id="short2"
+// Scanner sc = new Scanner(System.in);
+// ```
+
+// 👉 User se keyboard input lene ke liye Scanner object create karte hai.
+
+// * `Scanner` → Input class
+// * `sc` → Object name
+// * `new` → Object create karta hai
+// * `System.in` → Keyboard input leta hai

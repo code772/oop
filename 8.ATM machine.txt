@@ -1,0 +1,385 @@
+import java.util.Scanner;
+
+public class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        String name[] = new String[3];
+        double balance[] = new double[3];
+
+        // Create Accounts
+        for(int i = 0; i < 3; i++)
+        {
+            System.out.print("Enter Name: ");
+            name[i] = sc.nextLine();
+
+            System.out.print("Enter Balance: ");
+            balance[i] = sc.nextDouble();
+            sc.nextLine();
+        }
+
+        int userChoice;
+
+        do
+        {
+            // Show Accounts
+            System.out.println("\nAccounts");
+
+            for(int i = 0; i < 3; i++)
+            {
+                System.out.println((i + 1) + ". " + name[i]);
+            }
+
+            System.out.println("4. Exit");
+
+            // Select Account
+            System.out.print("Choose Account: ");
+            userChoice = sc.nextInt();
+
+            // Exit Program
+            if(userChoice == 4)
+            {
+                System.out.println("Thank You!");
+                break;
+            }
+
+            int u = userChoice - 1;
+
+            int choice;
+
+            do
+            {
+                System.out.println("\nWelcome " + name[u]);
+
+                System.out.println("1.Check Balance");
+                System.out.println("2.Deposit");
+                System.out.println("3.Withdraw");
+                System.out.println("4.Change Account");
+
+                System.out.print("Enter Choice: ");
+                choice = sc.nextInt();
+
+                try
+                {
+                    // Check Balance
+                    if(choice == 1)
+                    {
+                        System.out.println("Balance: " + balance[u]);
+                    }
+
+                    // Deposit
+                    else if(choice == 2)
+                    {
+                        System.out.print("Enter Amount: ");
+                        double d = sc.nextDouble();
+
+                        if(d <= 0)
+                        {
+                            throw new IllegalArgumentException("Invalid Amount");
+                        }
+
+                        balance[u] = balance[u] + d;
+
+                        System.out.println("Money Deposited");
+                    }
+
+                    // Withdraw
+                    else if(choice == 3)
+                    {
+                        System.out.print("Enter Amount: ");
+                        double w = sc.nextDouble();
+
+                        if(w <= 0)
+                        {
+                            throw new IllegalArgumentException("Invalid Amount");
+                        }
+
+                        if(w > balance[u])
+                        {
+                            throw new ArithmeticException("Insufficient Balance");
+                        }
+
+                        balance[u] = balance[u] - w;
+
+                        System.out.println("Money Withdrawn");
+                    }
+
+                    // Change Account
+                    else if(choice == 4)
+                    {
+                        System.out.println("Changing Account...");
+                    }
+
+                    else
+                    {
+                        System.out.println("Invalid Choice");
+                    }
+                }
+
+                catch(ArithmeticException e)
+                {
+                    System.out.println("Error: " + e.getMessage());
+                }
+
+                catch(IllegalArgumentException e)
+                {
+                    System.out.println("Error: " + e.getMessage());
+                }
+
+                finally
+                {
+                    System.out.println("Transaction Completed");
+                }
+
+            }
+
+            while(choice != 4);
+
+        }
+
+        while(true);
+
+        sc.close();
+    }
+}
+
+// ```java id="short1"
+// public static void main(String[] args)
+// ```
+
+// 👉 Java program ka starting method hai.
+
+// * `public` → JVM(Java Virtual Machine) access kar sake 
+// * `static` → Object bina method run ho
+// * `void` → Kuch return nahi karta
+// * `main` → Main method
+// * `String[] args` → Command line arguments
+
+// ---
+
+// ```java id="short2"
+// Scanner sc = new Scanner(System.in);
+// ```
+
+// 👉 User se keyboard input lene ke liye Scanner object create karte hai.
+
+// * `Scanner` → Input class
+// * `sc` → Object name
+// * `new` → Object create karta hai
+// * `System.in` → Keyboard input leta hai
+
+// # 🧠 Algorithm
+
+// ```text id="atmalg1"
+// 1.Start
+
+// 2.Create Scanner object
+
+// 3.Create arrays:
+//       name[]
+//       balance[]
+
+// 4.Take account holder names and balances
+
+// 5.Display all accounts
+
+// 6.Take account choice
+
+// 7.If user selects 4
+//       Exit program
+
+// 8.Select account
+
+// 9.Display ATM menu
+//       1.Check Balance
+//       2.Deposit
+//       3.Withdraw
+//       4.Change Account
+
+// 10.Take operation choice
+
+// 11.If choice = 1
+//        Show account balance
+
+// 12.If choice = 2
+//        Take deposit amount
+//        Check amount > 0
+//        Deposit money
+
+// 13.If choice = 3
+//        Take withdraw amount
+//        Check amount > 0
+//        Check sufficient balance
+//        Withdraw money
+
+// 14.If invalid amount
+//        Throw IllegalArgumentException
+
+// 15.If insufficient balance
+//        Throw ArithmeticException
+
+// 16.Handle exceptions using catch block
+
+// 17.Execute finally block
+
+// 18.Repeat operations until user changes account
+
+// 19.Repeat account selection until exit
+
+// 20.Close Scanner
+
+// 21.End
+// ```
+
+// ---
+
+// # 🧠 Flow
+
+// ```text id="atmflow1"
+// Start
+//    ↓
+// Create Scanner
+//    ↓
+// Create Accounts
+//    ↓
+// Show Accounts
+//    ↓
+// Select Account
+//    ↓
+// ┌─────────────────┐
+// │ Check Balance   │
+// │ Deposit         │
+// │ Withdraw        │
+// │ Change Account  │
+// └─────────────────┘
+//    ↓
+// Perform Operation
+//    ↓
+// Exception Handling
+//    ↓
+// Transaction Complete
+//    ↓
+// Back To Menu
+//    ↓
+// Change Account / Exit
+//    ↓
+// End
+// ```
+
+// ---
+
+// # 🧠 What We Use
+
+// | Concept                  | Use                     |
+// | ------------------------ | ----------------------- |
+// | Java                     | Programming language    |
+// | Scanner                  | User input              |
+// | Array                    | Multiple accounts store |
+// | Loop                     | Repeat menu             |
+// | do-while                 | Continue ATM operations |
+// | if-else                  | Condition checking      |
+// | Exception Handling       | Error handling          |
+// | try-catch-finally        | Exception control       |
+// | ArithmeticException      | Insufficient balance    |
+// | IllegalArgumentException | Invalid amount          |
+
+// ---
+
+// # 🧠 Important Concepts Used
+
+// ## Array
+
+// ```java id="atmsyn1"
+// String name[] = new String[3];
+// double balance[] = new double[3];
+// ```
+
+// 👉 Multiple users ka data store karta hai.
+
+// ---
+
+// ## Scanner
+
+// ```java id="atmsyn2"
+// Scanner sc = new Scanner(System.in);
+// ```
+
+// 👉 User input lene ke liye.
+
+// ---
+
+// ## do-while Loop
+
+// ```java id="atmsyn3"
+// do
+// {
+
+// }
+// while(choice != 4);
+// ```
+
+// 👉 ATM menu repeat karne ke liye.
+
+// ---
+
+// ## try-catch-finally
+
+// ```java id="atmsyn4"
+// try
+// {
+
+// }
+// catch(Exception e)
+// {
+
+// }
+// finally
+// {
+
+// }
+// ```
+
+// 👉 Errors handle karne ke liye.
+
+// ---
+
+// ## throw
+
+// ```java id="atmsyn5"
+// throw new IllegalArgumentException("Invalid Amount");
+// ```
+
+// 👉 Custom exception generate karta hai.
+
+// ---
+
+// # 🧠 Exceptions Used
+
+// | Exception                | Reason         |
+// | ------------------------ | -------------- |
+// | IllegalArgumentException | Invalid amount |
+// | ArithmeticException      | Low balance    |
+
+// ---
+
+// # 🧠 Overall Working
+
+// ```text id="atmoverall1"
+// User Input
+//      ↓
+// Select Account
+//      ↓
+// ATM Operations
+//      ↓
+// Exception Handling
+//      ↓
+// Transaction Complete
+// ```
+
+// ---
+
+// # 🎯 Final One-Line Summary
+
+// 👉 *This project is a Java ATM Simulation program that manages multiple accounts using arrays, loops, and exception handling for deposit, withdrawal, and balance operations.*

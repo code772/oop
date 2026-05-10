@@ -1,0 +1,145 @@
+import java.util.Scanner;
+
+abstract class Shape
+{
+    abstract void draw();
+    
+    void info()
+    {
+        System.out.println("This Is a Shape");
+    }
+}
+
+// Abstract method child class ko force karta hai implementation dene ke liye.
+
+class Circle extends Shape
+{
+    void draw()
+    {
+        System.out.println("Drawing Circle");
+    }
+}
+
+public class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc=new Scanner(System.in);
+        
+        Shape s=new Circle();
+        
+        s.info();
+        s.draw();
+        
+        // s.info() calls normal method from abstract class, while s.draw() calls implemented abstract method from child class.
+        sc. close();
+    }
+}
+
+// # 🧠 Algorithm
+
+// 1. Start program
+// 2. Create an abstract class `Shape`
+// 3. Declare abstract method `draw()` inside abstract class
+// 4. Create normal method `info()` inside abstract class
+// 5. Create subclass `Circle` using `extends` keyword
+// 6. Implement `draw()` method in `Circle` class
+// 7. In `main()` method:
+
+//    * Create Scanner object
+//    * Create object of `Circle` using `Shape` reference
+// 8. Call:
+
+//    * `info()` method
+//    * `draw()` method
+// 9. End program
+
+// ---
+
+// # 🔁 Flow of Program
+
+// ```text id="flow1"
+// Start
+//   ↓
+// Create Abstract Class (Shape)
+//   ↓
+// Declare Abstract Method draw()
+//   ↓
+// Create Child Class (Circle)
+//   ↓
+// Implement draw() Method
+//   ↓
+// Create Object
+//   ↓
+// Call info()
+//   ↓
+// Call draw()
+//   ↓
+// End
+// ```
+
+// ---
+
+// # 🛠️ Concepts Used
+
+// | Concept           | Use                           |
+// | ----------------- | ----------------------------- |
+// | Abstract class    | Incomplete class              |
+// | Abstract method   | Method without body           |
+// | Inheritance       | `extends` keyword             |
+// | Method overriding | Child class implements draw() |
+// | Polymorphism      | `Shape s = new Circle()`      |
+// | Object            | Access methods                |
+// | Scanner           | User input handling           |
+
+// ---
+
+// # 🎯 Key Concept
+
+// ## Abstract Class
+
+// 👉 Used to create incomplete class with rules.
+
+// ## Abstract Method
+
+// 👉 Method without body that must be implemented by child class.
+
+// ## Inheritance
+
+// 👉 `Circle` inherits `Shape`.
+
+// ## Polymorphism
+
+// 👉 Parent reference stores child object.
+
+// ---
+
+// # 💡 One line summary
+
+// 👉 *Program demonstrates abstraction where an abstract method is implemented in a subclass using inheritance and polymorphism.*
+
+
+// ```java id="short1"
+// public static void main(String[] args)
+// ```
+
+// 👉 Java program ka starting method hai.
+
+// * `public` → JVM(Java Virtual Machine) access kar sake 
+// * `static` → Object bina method run ho
+// * `void` → Kuch return nahi karta
+// * `main` → Main method
+// * `String[] args` → Command line arguments
+
+// ---
+
+// ```java id="short2"
+// Scanner sc = new Scanner(System.in);
+// ```
+
+// 👉 User se keyboard input lene ke liye Scanner object create karte hai.
+
+// * `Scanner` → Input class
+// * `sc` → Object name
+// * `new` → Object create karta hai
+// * `System.in` → Keyboard input leta hai
